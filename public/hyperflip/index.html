@@ -207,6 +207,7 @@
     align-items: center;
     gap: 12px;
     height: 48px;
+    flex-shrink: 0;
     transition: all 0.2s ease;
   }
 
@@ -270,6 +271,71 @@
     letter-spacing: 0.05em;
   }
 
+  /* 右上角 BGM 播放键：沿用效果器方框设计，显示原曲名 */
+  #fx-bgm .fx-label {
+    letter-spacing: 0.1em;
+  }
+
+  #fx-bgm .fx-song-title {
+    font-size: 9px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  #fx-bgm.playing {
+    background: #FFFFFF;
+    color: var(--bg-blue);
+    box-shadow: var(--glow-shadow);
+  }
+
+  #fx-bgm.playing .fx-label,
+  #fx-bgm.playing .fx-sub {
+    color: var(--bg-blue) !important;
+  }
+
+  #fx-bgm.playing svg {
+    stroke: var(--bg-blue) !important;
+  }
+
+  #fx-bgm .fx-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 9px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  #fx-bgm .fx-eq i {
+    display: block;
+    width: 2px;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  #fx-bgm.playing .fx-eq i {
+    opacity: 1;
+    animation: bgm-eq 0.85s ease-in-out infinite;
+  }
+
+  #fx-bgm.playing .fx-eq i:nth-child(2) { animation-delay: 0.12s; }
+  #fx-bgm.playing .fx-eq i:nth-child(3) { animation-delay: 0.24s; }
+  #fx-bgm.playing .fx-eq i:nth-child(4) { animation-delay: 0.36s; }
+
+  @keyframes bgm-eq {
+    0%, 100% { height: 3px; }
+    50% { height: 9px; }
+  }
+
+  /* 窄屏时让出空间给右上角的三个效果器方框 */
+  @media (max-width: 1400px) {
+    .header-subtitle {
+      display: none;
+    }
+  }
+
   /* ---------------- 核心主工作区 Main Workspace ---------------- */
   .main-workspace {
     flex: 1;
@@ -281,9 +347,9 @@
 
   /* ---------------- 左侧冰白声波轨道栏 Sidebar ---------------- */
   aside.track-sidebar {
-    width: 320px;
-    min-width: 320px;
-    max-width: 320px;
+    width: 348px;
+    min-width: 348px;
+    max-width: 348px;
     background: var(--ice-white);
     color: var(--bg-blue);
     border-right: 2px solid var(--ice-white);
@@ -332,10 +398,11 @@
     overflow: hidden;
   }
 
-  /* 左侧边缘纵向高频波形 */
+  /* 左侧边缘纵向高频波形（可拖动右边框左右拉伸） */
   .sidebar-waveform {
-    width: 44px;
-    min-width: 44px;
+    width: 72px;
+    min-width: 48px;
+    flex: 0 0 auto;
     background: rgba(0, 126, 248, 0.05);
     border-right: 1px solid rgba(0, 126, 248, 0.2);
     display: flex;
@@ -343,16 +410,59 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
+    touch-action: none;
   }
 
   .waveform-svg {
-    width: 34px;
+    width: 100%;
     height: 100%;
+    display: block;
   }
 
   .waveform-bar {
     transform-origin: center;
     transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .sidebar-waveform.viz-active .waveform-bar {
+    transition: transform 0.06s linear;
+  }
+
+  /* 波形条右缘的拉伸把手 */
+  .waveform-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 100%;
+    z-index: 6;
+    cursor: col-resize;
+    background: transparent;
+  }
+
+  .waveform-resizer::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 42px;
+    border-radius: 2px;
+    background: rgba(0, 126, 248, 0.45);
+    transform: translate(-50%, -50%);
+    transition: background 0.15s ease, height 0.15s ease;
+  }
+
+  .waveform-resizer:hover::after,
+  .waveform-resizer.dragging::after {
+    background: #007EF8;
+    height: 72px;
+  }
+
+  body.resizing-waveform,
+  body.resizing-waveform * {
+    cursor: col-resize !important;
+    user-select: none;
   }
 
   /* 17 轨列表 */
@@ -1071,6 +1181,22 @@
           <div class="fx-sub">[BIG BROTHER AT U]</div>
         </div>
       </div>
+
+      <!-- 右上角 BGM 播放键：沿用效果器方框设计，标题为原曲名 -->
+      <div class="fx-box" id="fx-bgm" role="button" tabindex="0"
+           onclick="toggleBgm()"
+           title="DJ Raisei - FASTFUSION - 19 せかいから____がきえるとき"
+           aria-label="播放 DJ Raisei - FASTFUSION - 19 せかいから____がきえるとき">
+        <div class="fx-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 14V10M8 17V7M12 20V4M16 17V7M20 14V10"/>
+          </svg>
+        </div>
+        <div class="fx-content">
+          <div class="fx-label"><span id="fx-bgm-label">PLAY BGM</span><span class="fx-eq"><i></i><i></i><i></i><i></i></span></div>
+          <div class="fx-sub fx-song-title">DJ Raisei - FASTFUSION - 19<br>せかいから____がきえるとき</div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1091,9 +1217,11 @@
       <div class="tracklist-container">
         <!-- 纵向高频声波柱 -->
         <div class="sidebar-waveform" id="sidebar-waveform">
-          <svg class="waveform-svg" viewBox="0 0 34 500" preserveAspectRatio="none" id="waveform-svg-el">
+          <svg class="waveform-svg" viewBox="0 0 72 500" preserveAspectRatio="none" id="waveform-svg-el">
             <!-- 由 JS 动态填充波形线条 -->
           </svg>
+          <div class="waveform-resizer" id="waveform-resizer" role="separator" aria-orientation="vertical"
+               aria-label="拖动调整波形条宽度" title="拖动左右拉伸波形条"></div>
         </div>
 
         <!-- 17 轨曲目单 -->
@@ -1398,28 +1526,124 @@
   let isBlueprintFilter = true;
   const unlockedTracks = new Set();
 
-  // 初始化左侧纵向高频声波柱
+  // 左侧纵向高频声波柱（宽度跟随面板，可拖动右缘拉伸）
+  let wfW = 72;
+  let wfBase = [];
+
   function initWaveform() {
     const svgEl = document.getElementById('waveform-svg-el');
-    const totalLines = 60;
+    const strip = document.getElementById('sidebar-waveform');
+    if (!svgEl) return;
+    const W = Math.max(46, Math.round((strip && strip.clientWidth) || 72));
+    wfW = W;
+    wfBase = new Array(60);
+    svgEl.setAttribute('viewBox', '0 0 ' + W + ' 500');
+    const cx = W / 2;
     let html = '';
-    for (let i = 0; i < totalLines; i++) {
+    for (let i = 0; i < 60; i++) {
       const y = 8 + i * 8;
-      const baseWidth = Math.sin(i * 0.35) * 10 + 12;
-      const x1 = 17 - baseWidth / 2;
-      const x2 = 17 + baseWidth / 2;
-      html += `<line class="waveform-bar" id="wb-${i}" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#007EF8" stroke-width="2" stroke-linecap="round" opacity="0.65" />`;
+      // 基准宽度 = 可用宽度的 26% ~ 56%，面板拉宽时整排一起变宽
+      const t = Math.sin(i * 0.37 + 0.4) * 0.5 + 0.5;
+      const barW = Math.round((0.26 + 0.30 * t) * (W - 8));
+      wfBase[i] = barW;
+      const x1 = (cx - barW / 2).toFixed(1);
+      const x2 = (cx + barW / 2).toFixed(1);
+      html += `<line class="waveform-bar" id="wb-${i}" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#007EF8" stroke-width="2.4" stroke-linecap="round" opacity="0.65" />`;
     }
     svgEl.innerHTML = html;
   }
 
-  // 动态更新声波振动
+  // 单根波形条允许的最大横向缩放，避免顶到面板边缘被裁掉
+  function maxBarScale(i) {
+    const base = wfBase[i] || 24;
+    return Math.max(1, (wfW - 4) / base);
+  }
+
+  // 拖动右缘把手，左右拉伸波形条面板
+  function initWaveformResizer() {
+    const strip = document.getElementById('sidebar-waveform');
+    const handle = document.getElementById('waveform-resizer');
+    if (!strip || !handle) return;
+
+    const MIN = 48;
+    const MAX = 240;
+    const DEFAULT = 72;
+
+    try {
+      const saved = parseFloat(localStorage.getItem('hyperflip.waveformWidth') || '0');
+      if (saved >= MIN && saved <= MAX) strip.style.width = Math.round(saved) + 'px';
+    } catch (err) {}
+
+    let dragging = false;
+    let startX = 0;
+    let startW = 0;
+    let rafId = 0;
+    let pendingW = 0;
+
+    const commit = () => {
+      rafId = 0;
+      strip.style.width = Math.round(pendingW) + 'px';
+      initWaveform();
+    };
+    const schedule = (w) => {
+      pendingW = w;
+      if (rafId) return;
+      rafId = requestAnimationFrame(commit);
+    };
+
+    handle.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      startX = e.clientX;
+      startW = strip.getBoundingClientRect().width;
+      handle.classList.add('dragging');
+      document.body.classList.add('resizing-waveform');
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const limit = Math.min(MAX, Math.round(window.innerWidth * 0.4));
+      const next = Math.max(MIN, Math.min(limit, startW + (e.clientX - startX)));
+      schedule(next);
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove('dragging');
+      document.body.classList.remove('resizing-waveform');
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      try {
+        localStorage.setItem('hyperflip.waveformWidth', String(Math.round(strip.getBoundingClientRect().width)));
+      } catch (err) {}
+      if (!viz.raf) pulseWaveform();
+    };
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+    handle.addEventListener('lostpointercapture', endDrag);
+
+    // 双击把手恢复默认宽度
+    handle.addEventListener('dblclick', () => {
+      strip.style.width = DEFAULT + 'px';
+      initWaveform();
+      if (!viz.raf) pulseWaveform();
+      try { localStorage.setItem('hyperflip.waveformWidth', String(DEFAULT)); } catch (err) {}
+    });
+
+    window.addEventListener('resize', () => {
+      if (!dragging) initWaveform();
+    });
+  }
+
+  // 动态更新声波振动（有音频在播时让位给实时频谱）
   function pulseWaveform() {
-    const totalLines = 60;
-    for (let i = 0; i < totalLines; i++) {
+    if (viz.raf) return;
+    for (let i = 0; i < 60; i++) {
       const bar = document.getElementById(`wb-${i}`);
       if (!bar) continue;
-      const randScale = (Math.random() * 1.6 + 0.4).toFixed(2);
+      const cap = Math.min(2.0, maxBarScale(i));
+      const randScale = (0.4 + Math.random() * Math.max(0.2, cap - 0.4)).toFixed(2);
       bar.style.transform = `scaleX(${randScale})`;
     }
   }
@@ -1687,12 +1911,402 @@
     });
   }
 
+  // =========================================================================
+  // 音效彩蛋 AUDIO EASTER EGGS
+  //   访问页面：50% 车祸+警笛 / 50% 播放 FASTFUSION BGM
+  //   点击其它控件：10% 概率触发 车祸+警笛 或 泉此方「呆毛呆」
+  // =========================================================================
+  const SFX_DIR = 'sound-effects/';
+  const SFX_FILES = {
+    crash: SFX_DIR + 'car-crash-and-siren.mp3',
+    music: SFX_DIR + 'dj-raisei-fastfusion-19.mp3',
+    konata: SFX_DIR + 'konata-ahoge.mp3'
+  };
+
+  // 原曲名（不是转码后的文件名），UI / 控制台都用它
+  const BGM_TITLE = 'DJ Raisei - FASTFUSION - 19 せかいから____がきえるとき';
+
+  const audioState = {
+    musicEl: null,
+    pendingEl: null,
+    duckTimer: null,
+    musicFadeTimer: null,
+    musicFadeAfterTimer: null,
+    lastClickSfxAt: 0,
+    enabled: true
+  };
+
+  function makeAudio(src, volume) {
+    const a = new Audio(src);
+    a.preload = 'auto';
+    a.volume = volume;
+    return a;
+  }
+
+  // ---------- 左侧波形条：跟随实际播放的声音跳动 ----------
+  const viz = {
+    ctx: null,
+    analyser: null,
+    data: null,
+    levels: new Float32Array(60),
+    raf: 0,
+    active: new Set()
+  };
+
+  function initViz() {
+    if (viz.analyser) return viz.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      viz.ctx = new AC();
+      viz.analyser = viz.ctx.createAnalyser();
+      viz.analyser.fftSize = 128;
+      viz.analyser.smoothingTimeConstant = 0.72;
+      viz.data = new Uint8Array(viz.analyser.frequencyBinCount);
+      viz.analyser.connect(viz.ctx.destination);
+      ['pointerdown', 'touchstart', 'keydown'].forEach(t =>
+        window.addEventListener(t, resumeViz, true)
+      );
+    } catch (err) {
+      console.warn('[hyperflip] 波形可视化不可用，保留原有随机闪动', err);
+      viz.analyser = null;
+      viz.ctx = null;
+    }
+    return viz.ctx;
+  }
+
+  function resumeViz() {
+    if (viz.ctx && viz.ctx.state === 'suspended') viz.ctx.resume().catch(() => {});
+  }
+
+  // 把一个 <audio> 接到频谱分析器上；不接管音量，只读电平
+  function attachViz(el) {
+    if (!el || el.__vizHooked) return;
+    if (!initViz()) return;
+    let src;
+    try {
+      src = viz.ctx.createMediaElementSource(el);
+      src.connect(viz.analyser);
+    } catch (err) {
+      el.__vizHooked = true;
+      return;
+    }
+    el.__vizHooked = true;
+    el.addEventListener('play', () => {
+      viz.active.add(el);
+      resumeViz();
+      startVizLoop();
+    });
+    el.addEventListener('pause', () => viz.active.delete(el));
+    el.addEventListener('ended', () => {
+      viz.active.delete(el);
+      try { src.disconnect(); } catch (err) {}
+    });
+  }
+
+  function startVizLoop() {
+    if (viz.raf) return;
+    const strip = document.getElementById('sidebar-waveform');
+    if (strip) strip.classList.add('viz-active');
+    const bars = 60;
+    const step = () => {
+      viz.raf = requestAnimationFrame(step);
+      if (!viz.analyser || !viz.data) return;
+      viz.analyser.getByteFrequencyData(viz.data);
+      const bins = viz.data.length;
+      for (let i = 0; i < bars; i++) {
+        // i=0 在顶部（高频），i=59 在底部（低频）
+        const bin = Math.min(bins - 1, Math.floor((1 - i / (bars - 1)) * bins * 0.82));
+        const target = viz.data[bin] / 255;
+        const lv = Math.max(target, viz.levels[i] * 0.86);
+        viz.levels[i] = lv;
+        const bar = document.getElementById('wb-' + i);
+        if (bar) {
+          const scale = Math.min(maxBarScale(i), 0.35 + lv * 2.15);
+          bar.style.transform = 'scaleX(' + scale.toFixed(3) + ')';
+        }
+      }
+      // 没有音频在播时让电平自然衰减，然后交还给原来的随机闪动
+      if (viz.active.size === 0) {
+        let peak = 0;
+        for (let i = 0; i < bars; i++) peak = Math.max(peak, viz.levels[i]);
+        if (peak < 0.03) {
+          cancelAnimationFrame(viz.raf);
+          viz.raf = 0;
+          viz.levels.fill(0);
+          const strip = document.getElementById('sidebar-waveform');
+          if (strip) strip.classList.remove('viz-active');
+        }
+      }
+    };
+    viz.raf = requestAnimationFrame(step);
+  }
+
+  // 浏览器自动播放策略：被拦截时挂到第一次用户手势上再播
+  function armFirstGesture(el) {
+    audioState.pendingEl = el;
+    const events = ['pointerdown', 'touchstart', 'keydown'];
+    const unlock = () => {
+      events.forEach(t => window.removeEventListener(t, unlock, true));
+      const target = audioState.pendingEl;
+      audioState.pendingEl = null;
+      if (target && target.paused) target.play().catch(() => {});
+    };
+    events.forEach(t => window.addEventListener(t, unlock, true));
+  }
+
+  function tryPlay(el) {
+    let p;
+    try {
+      p = el.play();
+    } catch (err) {
+      armFirstGesture(el);
+      return;
+    }
+    if (p && typeof p.catch === 'function') {
+      p.catch(err => {
+        if (err && err.name === 'NotAllowedError') armFirstGesture(el);
+      });
+    }
+  }
+
+  // 播放车祸+警笛时把 BGM 短暂压低，避免糊在一起
+  function duckMusic() {
+    const m = audioState.musicEl;
+    if (!m || m.paused) return;
+    if (audioState.musicFadeTimer) return; // 正在淡入/淡出时不要抢音量
+    if (audioState.duckTimer) clearTimeout(audioState.duckTimer);
+    m.volume = 0.12;
+    audioState.duckTimer = setTimeout(() => {
+      if (audioState.musicFadeTimer) return;
+      if (audioState.musicEl && !audioState.musicEl.paused && !audioState.musicEl.ended) {
+        audioState.musicEl.volume = 0.5;
+      }
+    }, 1400);
+  }
+
+  function playCrash() {
+    const a = makeAudio(SFX_FILES.crash, 0.78);
+    attachViz(a);
+    window.__hyperflipLastCrash = a;
+    a.addEventListener('error', () => console.warn('[hyperflip] 车祸音效加载失败:', SFX_FILES.crash), { once: true });
+    tryPlay(a);
+    duckMusic();
+  }
+
+  function playKonata() {
+    const a = makeAudio(SFX_FILES.konata, 0.9);
+    attachViz(a);
+    window.__hyperflipLastKonata = a;
+    // 找不到呆毛呆音效时，退回车祸音效，保证 10% 分支永远有声音
+    a.addEventListener('error', () => {
+      console.warn('[hyperflip] 呆毛呆音效缺失，改用车祸音效:', SFX_FILES.konata);
+      playCrash();
+    }, { once: true });
+    tryPlay(a);
+  }
+
+  // ---------- BGM 播放器（右上角按钮 / 概率触发共用同一个 <audio>） ----------
+  function getMusicEl() {
+    if (audioState.musicEl) return audioState.musicEl;
+    const m = makeAudio(SFX_FILES.music, 0);
+    attachViz(m);
+    m.addEventListener('play', updateBgmButton);
+    m.addEventListener('playing', onMusicPlaying);
+    m.addEventListener('pause', updateBgmButton);
+    m.addEventListener('ended', updateBgmButton);
+    m.addEventListener('error', () => console.warn('[hyperflip] BGM 加载失败:', SFX_FILES.music), { once: true });
+    audioState.musicEl = m;
+    window.__hyperflipMusic = m;
+    return m;
+  }
+
+  function fadeMusicTo(target, ms, done) {
+    const m = audioState.musicEl;
+    if (!m) return;
+    if (audioState.musicFadeTimer) clearInterval(audioState.musicFadeTimer);
+    const from = m.volume;
+    const startedAt = performance.now();
+    audioState.musicFadeTimer = setInterval(() => {
+      const t = Math.min(1, (performance.now() - startedAt) / ms);
+      m.volume = Math.max(0, Math.min(1, from + (target - from) * t));
+      if (t >= 1) {
+        clearInterval(audioState.musicFadeTimer);
+        audioState.musicFadeTimer = null;
+        if (done) done();
+      }
+    }, 40);
+  }
+
+  function onMusicPlaying() {
+    const m = audioState.musicEl;
+    if (!m) return;
+    fadeMusicTo(0.5, 1000);
+    updateBgmButton();
+
+    // 概率触发时只放 10 秒，然后自动淡出；手动点按钮则完整播放
+    clearTimeout(audioState.musicFadeAfterTimer);
+    audioState.musicFadeAfterTimer = null;
+    if (m.__fadeAfter > 0) {
+      audioState.musicFadeAfterTimer = setTimeout(() => {
+        if (!audioState.musicEl || audioState.musicEl.paused) return;
+        fadeMusicTo(0, 1600, () => {
+          const el = audioState.musicEl;
+          if (el) el.pause();
+          updateBgmButton();
+        });
+      }, m.__fadeAfter * 1000);
+    }
+  }
+
+  function startMusic(opts) {
+    opts = opts || {};
+    const m = getMusicEl();
+
+    clearTimeout(audioState.musicFadeAfterTimer);
+    audioState.musicFadeAfterTimer = null;
+    if (audioState.musicFadeTimer) {
+      clearInterval(audioState.musicFadeTimer);
+      audioState.musicFadeTimer = null;
+    }
+
+    m.__fadeAfter = opts.fadeAfter || 0;
+    try { m.currentTime = 0; } catch (err) {}
+    m.volume = 0;
+    tryPlay(m);
+    updateBgmButton();
+
+    console.info(
+      '%c[hyperflip] BGM ▶ ' + BGM_TITLE +
+        (m.__fadeAfter ? '（' + m.__fadeAfter + 's 后自动淡出）' : '（完整播放）'),
+      'color:#007EF8;font-weight:bold'
+    );
+    return m;
+  }
+
+  function stopMusic(fadeMs) {
+    const m = audioState.musicEl;
+    if (!m) return;
+    clearTimeout(audioState.musicFadeAfterTimer);
+    audioState.musicFadeAfterTimer = null;
+    if (fadeMs === 0) {
+      m.pause();
+      m.currentTime = 0;
+      updateBgmButton();
+      return;
+    }
+    fadeMusicTo(0, fadeMs || 500, () => {
+      m.pause();
+      updateBgmButton();
+    });
+  }
+
+  // 右上角按钮：播放 / 停止切换
+  function toggleBgm() {
+    const m = getMusicEl();
+    if (!m.paused && !m.ended) {
+      // 正在放的是「10s 试听版」→ 直接切成完整版；否则视为停止
+      if (m.__fadeAfter > 0) {
+        startMusic({ manual: true });
+        return;
+      }
+      stopMusic(400);
+      return;
+    }
+    startMusic({ manual: true });
+  }
+
+  function updateBgmButton() {
+    const btn = document.getElementById('fx-bgm');
+    if (!btn) return;
+    const m = audioState.musicEl;
+    const playing = !!(m && !m.paused && !m.ended);
+    btn.classList.toggle('playing', playing);
+    const label = document.getElementById('fx-bgm-label');
+    if (label) label.textContent = playing ? 'NOW PLAYING' : 'PLAY BGM';
+  }
+
+  // 访问页面时的 50 / 50 抽签
+  function rollVisitSound() {
+    if (Math.random() < 0.5) {
+      console.info('%c[hyperflip] 访问抽签 → 50% · CAR CRASH + SIREN', 'color:#007EF8;font-weight:bold');
+      playCrash();
+    } else {
+      console.info('%c[hyperflip] 访问抽签 → 50% · BGM（10s 后自动淡出）', 'color:#007EF8;font-weight:bold');
+      startMusic({ fadeAfter: 10 });
+    }
+  }
+
+  function isControlTarget(target) {
+    if (!target || typeof target.closest !== 'function') return false;
+    return !!target.closest([
+      'button', 'a', '[onclick]', '.fx-box', '.track-item', '.hotspot-group',
+      '.trap-taunts', '.trap-banner-btn', '.crop-img-wrap', '.filter-toggle-btn',
+      '.inspector-close-btn', '.nav-btn', '.full-modal-card'
+    ].join(','));
+  }
+
+  function rollControlSound(target) {
+    if (!audioState.enabled) return;
+    if (!isControlTarget(target)) return;
+
+    const now = performance.now();
+    if (now - audioState.lastClickSfxAt < 600) return; // 连点防刷屏
+    audioState.lastClickSfxAt = now;
+
+    if (Math.random() >= 0.10) return; // 90% 静音
+
+    if (Math.random() < 0.5) {
+      console.info('%c[hyperflip] 控件抽签 → 10% · CAR CRASH + SIREN', 'color:#D62B4D;font-weight:bold');
+      playCrash();
+    } else {
+      console.info('%c[hyperflip] 控件抽签 → 10% · 泉此方「呆毛呆」', 'color:#D62B4D;font-weight:bold');
+      playKonata();
+    }
+  }
+
+  window.addEventListener('click', (e) => {
+    // 翻转态下真实点击会被改写成合成点击，等合成事件再判定，避免抽两次
+    if (e.isSynthetic) {
+      rollControlSound(e.target);
+      return;
+    }
+    if (isFlipped) return;
+    rollControlSound(e.target);
+  }, true);
+
+  // 调试用：控制台里可以 __hyperflipAudio.crash() 等
+  window.__hyperflipAudio = {
+    crash: playCrash,
+    konata: playKonata,
+    music: startMusic,          // 完整播放
+    bgm: startMusic,            // 同 music
+    toggleBgm: toggleBgm,       // 右上角按钮同款
+    stop: stopMusic,
+    roll: rollVisitSound,
+    viz: viz
+  };
+
   // 页面自启动
   window.addEventListener('DOMContentLoaded', () => {
+    initWaveformResizer();
     initWaveform();
     renderTracklist();
     bindSvgHotspots();
     setInterval(pulseWaveform, 800);
+
+    // 右上角 BGM 键支持键盘 Enter / Space
+    const bgmBtn = document.getElementById('fx-bgm');
+    if (bgmBtn) {
+      bgmBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleBgm();
+        }
+      });
+    }
+
+    rollVisitSound();
   });
 </script>
 </body>
