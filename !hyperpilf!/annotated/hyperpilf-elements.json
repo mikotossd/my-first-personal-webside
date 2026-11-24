@@ -1,0 +1,781 @@
+{
+  "meta": {
+    "source_note": "!hyperpilf!/hyperpilf.md",
+    "source_image": "!hyperpilf!/original paper.jpg",
+    "reading_view_image": "annotated/hyperpilf-rotated.jpg",
+    "count": 17,
+    "coordinate_system": {
+      "rotated_view": {
+        "width": 1023,
+        "height": 770,
+        "note": "normal reading orientation, spiral coil at top"
+      },
+      "original_photo": {
+        "width": 770,
+        "height": 1023,
+        "note": "as shot by phone"
+      },
+      "transform_original_to_rotated": "x_rot = y_orig ; y_rot = 769 - x_orig  (PIL Image.rotate(90, expand=True))",
+      "transform_rotated_to_original": "x_orig = 769 - y_rot ; y_orig = x_rot",
+      "box_original_from_rotated": "x1o = 769 - y2r ; y1o = x1r ; x2o = 769 - y1r ; y2o = x2r"
+    },
+    "files": {
+      "interactive_html": "annotated/hyperpilf-标注.html",
+      "annotated_png_reading_view": "annotated/hyperpilf-标注图.png",
+      "annotated_png_original_orientation": "annotated/hyperpilf-标注图-原图方向.png",
+      "svg_overlay": "annotated/hyperpilf-overlay.svg",
+      "crops_dir": "annotated/crops/"
+    }
+  },
+  "elements": [
+    {
+      "id": 1,
+      "color": "#D62B4D",
+      "zone": 1,
+      "zone_name": "全局框架与「人肉 Markdown 引擎」",
+      "title": "'''MARK it DOWN! 与左侧闭合的 '''",
+      "area": "顶部左起（闭合符号在左侧中部）",
+      "original_text": "'''MARK : DOWN!",
+      "analysis": "用代码块符号 ''' 包裹上半页，同时玩了 Markdown（标记语言）和 Mark it down（把它记下来）的双关。它揭示了整页纸的终极秘密——这页纸其实是一个手绘版 Markdown 实时渲染器。",
+      "popup": "[语法彩蛋] '''MARK it DOWN! —— 欢迎来到人类史上首个「手绘纸质版 Markdown 实时渲染引擎」。整页笔记同时保留了 Markdown 的源码符号与渲染后的物理视觉效果。",
+      "bbox_rotated": {
+        "x1": 78,
+        "y1": 160,
+        "x2": 278,
+        "y2": 442,
+        "w": 200,
+        "h": 282
+      },
+      "rects_rotated": [
+        [
+          94,
+          160,
+          278,
+          196
+        ],
+        [
+          78,
+          424,
+          102,
+          442
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 58,
+        "y": 138
+      },
+      "bbox_original": {
+        "x1": 327,
+        "y1": 78,
+        "x2": 609,
+        "y2": 278,
+        "w": 282,
+        "h": 200
+      },
+      "crop_file": "crops/01.png"
+    },
+    {
+      "id": 2,
+      "color": "#D64D2B",
+      "zone": 1,
+      "zone_name": "全局框架与「人肉 Markdown 引擎」",
+      "title": "~~ + 贯穿中间的横线 + ~~",
+      "area": "正中央横跨",
+      "original_text": "~~HYPERFLIP~~",
+      "analysis": "HYPERFLIP 前后各有两个波浪号 ~~，中间一条实线直接穿透所有字母——这是 Markdown 删除线语法（~~删除线~~）的物理实现。",
+      "popup": "[语法彩蛋] ~~HYPERFLIP~~ —— 别人写 Markdown 靠编辑器渲染，我写 Markdown 靠手绘物理拉线。前后双波浪号配手绘贯穿线，硬核还原删除线语法。",
+      "bbox_rotated": {
+        "x1": 70,
+        "y1": 246,
+        "x2": 644,
+        "y2": 294,
+        "w": 574,
+        "h": 48
+      },
+      "rects_rotated": null,
+      "polygon_rotated": [
+        [
+          70,
+          262
+        ],
+        [
+          642,
+          246
+        ],
+        [
+          644,
+          276
+        ],
+        [
+          72,
+          294
+        ]
+      ],
+      "badge_rotated": {
+        "x": 50,
+        "y": 250
+      },
+      "bbox_original": {
+        "x1": 475,
+        "y1": 70,
+        "x2": 523,
+        "y2": 644,
+        "w": 48,
+        "h": 574
+      },
+      "crop_file": "crops/02.png"
+    },
+    {
+      "id": 3,
+      "color": "#C47A17",
+      "zone": 1,
+      "zone_name": "全局框架与「人肉 Markdown 引擎」",
+      "title": ">「HYPERFLIP」我的互联网生活不可能这么多彩！",
+      "area": "中部偏右",
+      "original_text": "又称《你只是想当小众亚比男》\n> 「HYPERFLIP」我的互联网生活不可能这么多彩！",
+      "analysis": "开头的 > 是 Markdown 的引用块（Blockquote）语法；正文恶搞了经典轻小说《我的妹妹哪有这么可爱！》的句式；上方小字「又称《你只是想当小众亚比男》」则是对亚文化（亚比）圈子的自嘲。",
+      "popup": "[轻小说/语法彩蛋] Markdown 引用块（>）+ 经典「俺妹体」轻小说标题恶搞。上方附赠灵魂发问：「你今天又想搞什么亚比吗？」",
+      "bbox_rotated": {
+        "x1": 534,
+        "y1": 292,
+        "x2": 984,
+        "y2": 356,
+        "w": 450,
+        "h": 64
+      },
+      "rects_rotated": [
+        [
+          534,
+          310,
+          984,
+          356
+        ],
+        [
+          578,
+          292,
+          730,
+          320
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 498,
+        "y": 298
+      },
+      "bbox_original": {
+        "x1": 413,
+        "y1": 534,
+        "x2": 477,
+        "y2": 984,
+        "w": 64,
+        "h": 450
+      },
+      "crop_file": "crops/03.png"
+    },
+    {
+      "id": 4,
+      "color": "#8A7A14",
+      "zone": 1,
+      "zone_name": "全局框架与「人肉 Markdown 引擎」",
+      "title": "**Maybe**...... but who is May?",
+      "area": "中下部偏右",
+      "original_text": "**Maybe**…… but who is May?",
+      "analysis": "前后加了 Markdown 的加粗语法 **，而且为了还原渲染效果，作者真的用笔把 Maybe 五个字母反复描黑加粗了！后半句则是把 Maybe 拆成「May be」的英文谐音冷笑话。",
+      "popup": "[冷笑话/语法彩蛋] 注意看，**Maybe** 不仅带了 Markdown 加粗星号，连字迹都被人肉描粗了！至于「Who is May?」——建议去问问六月（June）。",
+      "bbox_rotated": {
+        "x1": 566,
+        "y1": 428,
+        "x2": 896,
+        "y2": 482,
+        "w": 330,
+        "h": 54
+      },
+      "rects_rotated": [
+        [
+          566,
+          428,
+          896,
+          482
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 536,
+        "y": 450
+      },
+      "bbox_original": {
+        "x1": 287,
+        "y1": 566,
+        "x2": 341,
+        "y2": 896,
+        "w": 54,
+        "h": 330
+      },
+      "crop_file": "crops/04.png"
+    },
+    {
+      "id": 5,
+      "color": "#6E8C15",
+      "zone": 2,
+      "zone_name": "Dariacore / Hyperflip 电音亚文化圈",
+      "title": "中央巨型涂鸦 HYPERFLIP & Dariacore!!!!!",
+      "area": "正中央（C 位）",
+      "original_text": "Dariacore!!!!!!\nHYPERFLIP",
+      "analysis": "整页纸的绝对 C 位。Dariacore 是由 Jane Remover（化名 leroy）开创的高速、混乱采样的互联网电子乐微流派，后演化出 Hyperflip。",
+      "popup": "[核心C位] Dariacore / Hyperflip —— 诞生于互联网深处的高速解构主义电子乐微流派，也是这页摸鱼手稿的精神图腾。",
+      "bbox_rotated": {
+        "x1": 120,
+        "y1": 196,
+        "x2": 580,
+        "y2": 356,
+        "w": 460,
+        "h": 160
+      },
+      "rects_rotated": [
+        [
+          120,
+          196,
+          580,
+          356
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 88,
+        "y": 188
+      },
+      "bbox_original": {
+        "x1": 413,
+        "y1": 120,
+        "x2": 573,
+        "y2": 580,
+        "w": 160,
+        "h": 460
+      },
+      "crop_file": "crops/05.png"
+    },
+    {
+      "id": 6,
+      "color": "#5CA51C",
+      "zone": 2,
+      "zone_name": "Dariacore / Hyperflip 电音亚文化圈",
+      "title": "CloudSound? SoundCloud? CloudMusic?",
+      "area": "右上侧",
+      "original_text": "CloudSound?\nSoundCloud?\nCloudMusic?",
+      "analysis": "因为 Dariacore/Hyperflip 都在 SoundCloud（声云）上发布，而国内常在网易云音乐（CloudMusic）听搬运，写到这里大脑突然宕机，分不清到底叫 CloudSound 还是 SoundCloud。",
+      "popup": "[大脑宕机现场] 当你同时混迹 SoundCloud 和网易云音乐（CloudMusic），摸鱼写字时就会触发这种排列组合式的失忆症。",
+      "bbox_rotated": {
+        "x1": 632,
+        "y1": 156,
+        "x2": 762,
+        "y2": 270,
+        "w": 130,
+        "h": 114
+      },
+      "rects_rotated": [
+        [
+          632,
+          156,
+          762,
+          270
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 598,
+        "y": 158
+      },
+      "bbox_original": {
+        "x1": 499,
+        "y1": 632,
+        "x2": 613,
+        "y2": 762,
+        "w": 114,
+        "h": 130
+      },
+      "crop_file": "crops/06.png"
+    },
+    {
+      "id": 7,
+      "color": "#2FA51C",
+      "zone": 2,
+      "zone_name": "Dariacore / Hyperflip 电音亚文化圈",
+      "title": "the power come from INTERNET, and it will destory ITSelf ...... ?",
+      "area": "中部偏右",
+      "original_text": "the power come from INTERNET,\nand it will destory ITSelf ...... ?",
+      "analysis": "关于互联网亚文化「生于网络、终将自我解构毁灭」的中二哲学思考——但因为把 destroy 拼成了全球程序员最高频错字 destory，严肃感瞬间破功。",
+      "popup": "[拼写彩蛋] 本来是一句极具赛博朋克感的互联网哲学名言，直到你发现 destroy 被拼成了祖传的 destory（故事感拉满）。",
+      "bbox_rotated": {
+        "x1": 582,
+        "y1": 344,
+        "x2": 922,
+        "y2": 440,
+        "w": 340,
+        "h": 96
+      },
+      "rects_rotated": [
+        [
+          582,
+          344,
+          922,
+          440
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 542,
+        "y": 338
+      },
+      "bbox_original": {
+        "x1": 329,
+        "y1": 582,
+        "x2": 425,
+        "y2": 922,
+        "w": 96,
+        "h": 340
+      },
+      "crop_file": "crops/07.png"
+    },
+    {
+      "id": 8,
+      "color": "#1FA53A",
+      "zone": 2,
+      "zone_name": "Dariacore / Hyperflip 电音亚文化圈",
+      "title": "The First therom of hyperflip ↓ + 平行四边形框",
+      "area": "右下侧",
+      "original_text": "The First therom of hyperflip ↓\nFirst Car Crush\nthen 🚨 条子来啦！ call 911！",
+      "analysis": "致敬 Hyperflip 圈子最著名的圣经级采样梗「Car Crash and Siren（撞车与警笛声）」。作者不仅把 theorem 写成了 therom、Car Crash 写成了 Car Crush，还亲手画了一个极其抽象、神似汉字「撞」的发光警灯（🚨），配上一句美式译制片腔调的「条子来啦！」。",
+      "popup": "[圈内圣经梗] 致敬 Hyperflip 标志性采样「Car Crash & Siren」！注：then 后面那个酷似走之底汉字的不明物体，其实是作者灵魂手绘的发光警灯 🚨。",
+      "bbox_rotated": {
+        "x1": 602,
+        "y1": 440,
+        "x2": 930,
+        "y2": 598,
+        "w": 328,
+        "h": 158
+      },
+      "rects_rotated": [
+        [
+          602,
+          440,
+          930,
+          598
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 576,
+        "y": 448
+      },
+      "bbox_original": {
+        "x1": 171,
+        "y1": 602,
+        "x2": 329,
+        "y2": 930,
+        "w": 158,
+        "h": 328
+      },
+      "crop_file": "crops/08.png"
+    },
+    {
+      "id": 9,
+      "color": "#1FA56B",
+      "zone": 3,
+      "zone_name": "理科做题家与硬核无线电暗号",
+      "title": "P = mgh? You get 1 score in AP Physics One?",
+      "area": "中部偏左",
+      "original_text": "= mgh\nP = mgh?\nYou get 1 score\nin AP Physics One?",
+      "analysis": "借着 HYPERFLIP 的字母 P 强行接了个重力势能公式 = mgh，随后自己吐槽自己：重力势能明明是 U=mgh 或 Ep=mgh，写成 P=mgh 属于是在 AP 物理 1 考试里喜提 1 分（最低分大保底）的水平。",
+      "popup": "[AP物理惨案] 强行借用字母 P 凑了个重力势能公式 P=mgh，然后开启自我嘲讽：势能用 P 表示，AP Physics 1 喜提 1 分大保底！",
+      "bbox_rotated": {
+        "x1": 190,
+        "y1": 302,
+        "x2": 340,
+        "y2": 432,
+        "w": 150,
+        "h": 130
+      },
+      "rects_rotated": [
+        [
+          190,
+          352,
+          340,
+          432
+        ],
+        [
+          238,
+          302,
+          322,
+          346
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 166,
+        "y": 350
+      },
+      "bbox_original": {
+        "x1": 337,
+        "y1": 190,
+        "x2": 467,
+        "y2": 340,
+        "w": 130,
+        "h": 150
+      },
+      "crop_file": "crops/09.png"
+    },
+    {
+      "id": 10,
+      "color": "#1FB3AE",
+      "zone": 3,
+      "zone_name": "理科做题家与硬核无线电暗号",
+      "title": "反写的 Я 与 ↓ 呃… 玩具反斗城？",
+      "area": "正中偏左",
+      "original_text": "Я\n↓\n呃……\n玩具反斗城？",
+      "analysis": "本来想呼应 FLIP（翻转）把字母 R 反过来写成 Я，结果写完发现完美撞脸经典玩具品牌玩具反斗城（Toys \"R\" Us）Logo 里那个标志性的反写 Я。",
+      "popup": "[童年乱入] 本想耍帅写个翻转的 R（Я）来呼应 Flip，写完定睛一看：坏了，成玩具反斗城（Toys \"R\" Us）形象大使了。",
+      "bbox_rotated": {
+        "x1": 332,
+        "y1": 246,
+        "x2": 436,
+        "y2": 380,
+        "w": 104,
+        "h": 134
+      },
+      "rects_rotated": [
+        [
+          344,
+          246,
+          398,
+          306
+        ],
+        [
+          332,
+          308,
+          436,
+          380
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 308,
+        "y": 248
+      },
+      "bbox_original": {
+        "x1": 389,
+        "y1": 332,
+        "x2": 523,
+        "y2": 436,
+        "w": 134,
+        "h": 104
+      },
+      "crop_file": "crops/10.png"
+    },
+    {
+      "id": 11,
+      "color": "#2BABD6",
+      "zone": 3,
+      "zone_name": "理科做题家与硬核无线电暗号",
+      "title": "calculus + ∫∫ + |solate",
+      "area": "正中央",
+      "original_text": "∫∫  calculus\n| solate",
+      "analysis": "把 HYPERFLIP 里的 f 替换成了微积分积分号 ∫∫，把 l 替换成了绝对值／竖线符号 |，并顺手拼出 |solate（隔离变量）。",
+      "popup": "[微积分乱入] 当微积分深入骨髓，看任何带弯钩的字母都像积分号 ∫，看任何竖线都想求绝对值并 isolate（分离变量）。",
+      "bbox_rotated": {
+        "x1": 348,
+        "y1": 192,
+        "x2": 556,
+        "y2": 320,
+        "w": 208,
+        "h": 128
+      },
+      "rects_rotated": [
+        [
+          348,
+          192,
+          428,
+          320
+        ],
+        [
+          460,
+          204,
+          556,
+          288
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 314,
+        "y": 198
+      },
+      "bbox_original": {
+        "x1": 449,
+        "y1": 348,
+        "x2": 577,
+        "y2": 556,
+        "w": 128,
+        "h": 208
+      },
+      "crop_file": "crops/11.png"
+    },
+    {
+      "id": 12,
+      "color": "#2B72D6",
+      "zone": 3,
+      "zone_name": "理科做题家与硬核无线电暗号",
+      "title": "... --- ... + cw decoder: ERR + [303 / 1110111] + Pixel",
+      "area": "中上部偏右",
+      "original_text": "... --- ...\nCW decoder: ERR\n┌ 303 ─────┐\n│ 110111   │\n└──────────┘\nPixel",
+      "analysis": "方框顶上的三点、三划、三点（... --- ...）是标准的 SOS 摩斯电码；CW（Continuous Wave，等幅电报）是业余无线电圈（Ham）对摩斯电码通信的专业称呼。因为下面的方框（充当字母 i 的像素点 Pixel）里塞了不明所以的 303 和二进制 1110111，解码器直接报错 ERR。",
+      "popup": "[无线电硬核彩蛋] 顶上是标准的摩斯电码 SOS（... --- ...），CW 是业余无线电中「等幅电报」的缩写。至于为什么解码报错 ERR？因为底下塞的是二进制 1110111！",
+      "bbox_rotated": {
+        "x1": 424,
+        "y1": 136,
+        "x2": 584,
+        "y2": 272,
+        "w": 160,
+        "h": 136
+      },
+      "rects_rotated": [
+        [
+          424,
+          136,
+          580,
+          244
+        ],
+        [
+          524,
+          240,
+          584,
+          272
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 396,
+        "y": 130
+      },
+      "bbox_original": {
+        "x1": 497,
+        "y1": 424,
+        "x2": 633,
+        "y2": 584,
+        "w": 136,
+        "h": 160
+      },
+      "crop_file": "crops/12.png"
+    },
+    {
+      "id": 13,
+      "color": "#2B39D6",
+      "zone": 4,
+      "zone_name": "程序员与 Claude 封号血泪史",
+      "title": "E:\\FolderForCodingAgent\\ > python hyperflip.py",
+      "area": "左下侧",
+      "original_text": "E:\\FolderForCodingAgent\\ > python hyperflip.py",
+      "analysis": "极具真实感的本地开发路径——专门在 E 盘建了个放 AI Coding Agent 的文件夹。",
+      "popup": "[Vibe Coder 日常] E:\\FolderForCodingAgent\\ —— 每个用 AI 写代码的程序员电脑里都有这么一个神秘文件夹。",
+      "bbox_rotated": {
+        "x1": 66,
+        "y1": 476,
+        "x2": 546,
+        "y2": 532,
+        "w": 480,
+        "h": 56
+      },
+      "rects_rotated": [
+        [
+          66,
+          476,
+          546,
+          532
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 22,
+        "y": 468
+      },
+      "bbox_original": {
+        "x1": 237,
+        "y1": 66,
+        "x2": 293,
+        "y2": 546,
+        "w": 56,
+        "h": 480
+      },
+      "crop_file": "crops/13.png"
+    },
+    {
+      "id": 14,
+      "color": "#562BD6",
+      "zone": 4,
+      "zone_name": "程序员与 Claude 封号血泪史",
+      "title": "claude code > : Your account has been ban 三连破防",
+      "area": "左下侧",
+      "original_text": "claude code > : Your account has been ban\nBecause Your R Chinese!\n> return : FakE rea1iTy!",
+      "analysis": "还原了国内程序员使用 Anthropic 终端编程神器 Claude Code 时最痛的领悟——风控极严，动不动就封号（ban）。其中 FakE rea1iTy 采用了经典的黑客极客拼写法 LeetSpeak（用数字 1 代替字母 l）。",
+      "popup": "[痛，太痛了] Claude Code 经典封号模拟器。那句用 LeetSpeak 写下的「FakE rea1iTy!」，凝聚了无数赛博难民的眼泪。",
+      "bbox_rotated": {
+        "x1": 200,
+        "y1": 500,
+        "x2": 806,
+        "y2": 600,
+        "w": 606,
+        "h": 100
+      },
+      "rects_rotated": [
+        [
+          200,
+          500,
+          806,
+          600
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 158,
+        "y": 498
+      },
+      "bbox_original": {
+        "x1": 169,
+        "y1": 200,
+        "x2": 269,
+        "y2": 806,
+        "w": 100,
+        "h": 606
+      },
+      "crop_file": "crops/14.png"
+    },
+    {
+      "id": 15,
+      "color": "#8F2BD6",
+      "zone": 4,
+      "zone_name": "程序员与 Claude 封号血泪史",
+      "title": "> ip a 与 > 1.1.1.1 ohis cloudflare!",
+      "area": "左下部底端",
+      "original_text": "> ip a\n> 1.1.1.1 ohis cloudflare!",
+      "analysis": "号被封了之后条件反射查 IP。搞笑点在于：上面还是 Windows 的盘符 E:\\，查 IP 却敲了 Linux 专属命令 ip a；而且查出来的 1.1.1.1 是著名的 Cloudflare 公共 DNS / WARP 代理地址——破案了，挂着 Cloudflare WARP 免费代理用 Claude，不封你封谁！",
+      "popup": "[赛博精神分裂] 在 Windows 的 E 盘路径下敲 Linux 的 ip a 命令，查出来个 1.1.1.1（Cloudflare 节点）——终于找到 Claude 被封号的罪魁祸首了！",
+      "bbox_rotated": {
+        "x1": 310,
+        "y1": 594,
+        "x2": 600,
+        "y2": 664,
+        "w": 290,
+        "h": 70
+      },
+      "rects_rotated": [
+        [
+          310,
+          594,
+          600,
+          664
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 262,
+        "y": 568
+      },
+      "bbox_original": {
+        "x1": 105,
+        "y1": 310,
+        "x2": 175,
+        "y2": 600,
+        "w": 70,
+        "h": 290
+      },
+      "crop_file": "crops/15.png"
+    },
+    {
+      "id": 16,
+      "color": "#C82BD6",
+      "zone": 5,
+      "zone_name": "打破第四面墙的互动陷阱",
+      "title": "右上角死角的眼睛 + 倒写 Big Brother is looking AT U!",
+      "area": "右上角",
+      "original_text": "BIG BROTHER\nis looking AT U!",
+      "analysis": "致敬乔治·奥威尔反乌托邦名著《1984》中的经典台词「Big Brother is watching you」。躲在笔记本最角落偷偷盯人。",
+      "popup": "[1984 彩蛋]「老大哥在看着你！」——躲在整页笔记最右上角的死角里暗中观察每一个偷看笔记的人。",
+      "bbox_rotated": {
+        "x1": 846,
+        "y1": 112,
+        "x2": 962,
+        "y2": 246,
+        "w": 116,
+        "h": 134
+      },
+      "rects_rotated": [
+        [
+          846,
+          112,
+          962,
+          246
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 808,
+        "y": 108
+      },
+      "bbox_original": {
+        "x1": 523,
+        "y1": 846,
+        "x2": 657,
+        "y2": 962,
+        "w": 134,
+        "h": 116
+      },
+      "crop_file": "crops/16.png"
+    },
+    {
+      "id": 17,
+      "color": "#D62B9D",
+      "zone": 5,
+      "zone_name": "打破第四面墙的互动陷阱",
+      "title": "Do not flip this page horizontally → 与倒置四连嘲讽",
+      "area": "正底部",
+      "original_text": "Do not flip this page horizontally →\n（倒置书写，翻转 180° 后读作）\nWhy? / huh?\nWhy you do this?\nR U boring? Nothing happen.",
+      "analysis": "整页纸最绝的互动陷阱。作者预判了读者看到这句警告后一定会忍不住把本子（或手机/网页）倒过来看，于是提前用倒过来的字写好了四连嘲讽，还顺带把 Are you bored?（你很无聊吗）写成了人身攻击感拉满的 R U boring?（你这人是不是很无趣）。",
+      "popup": "[第四面墙陷阱] 既然都写了「不要翻转」，你为什么还要点开看？R U boring?（点击下方按钮，体验物理翻转嘲讽！）",
+      "bbox_rotated": {
+        "x1": 420,
+        "y1": 574,
+        "x2": 844,
+        "y2": 686,
+        "w": 424,
+        "h": 112
+      },
+      "rects_rotated": [
+        [
+          548,
+          574,
+          844,
+          654
+        ],
+        [
+          420,
+          644,
+          730,
+          686
+        ]
+      ],
+      "polygon_rotated": null,
+      "badge_rotated": {
+        "x": 556,
+        "y": 554
+      },
+      "bbox_original": {
+        "x1": 83,
+        "y1": 420,
+        "x2": 195,
+        "y2": 844,
+        "w": 112,
+        "h": 424
+      },
+      "crop_file": "crops/17.png"
+    }
+  ]
+}

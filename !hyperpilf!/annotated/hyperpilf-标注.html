@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPERFLIP 手稿 · 17 个彩蛋标注</title>
+<style>
+  :root{ --paper:#f7f3ea; --ink:#211f1c; --muted:#6f6a63; --line:#e2dccf; --card:#fffdf8;
+         --shadow:0 10px 30px rgba(60,50,35,.08); }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:radial-gradient(1200px 600px at 15% -10%, #fff 0%, transparent 60%),var(--paper);
+       font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .hero{max-width:1460px;margin:0 auto;padding:34px 28px 6px}
+  .kicker{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;color:#a3967f;text-transform:uppercase}
+  h1{font-size:clamp(24px,3.1vw,40px);line-height:1.15;margin:.28em 0 .18em;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%, #ffe066 62%);padding:0 .08em}
+  .sub{color:var(--muted);font-size:14.5px;line-height:1.85;max-width:82ch;margin:0}
+  .zonebar{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#4a453e}
+  .legendstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:8px;margin:16px 0 4px;max-width:1460px}
+  .lg{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;
+      padding:7px 10px;cursor:pointer;text-align:left;font:inherit;font-size:12px;color:#3c372f;transition:.15s;line-height:1.35}
+  .lg:hover{border-color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.07);transform:translateY(-1px)}
+  .lg i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;
+        font:700 12px/22px system-ui;text-align:center}
+  .lg span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  main{max-width:1460px;margin:0 auto;padding:14px 28px 8px;display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:26px;align-items:start}
+  @media (max-width:1120px){main{grid-template-columns:1fr}}
+  .stagewrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+  .stage{position:relative;border-radius:12px;overflow:hidden;background:#eee}
+  .stage img{display:block;width:100%;height:auto}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .hot rect,.hot polygon{fill:currentColor;fill-opacity:.05;stroke:currentColor;stroke-width:2;stroke-linejoin:round;
+        cursor:zoom-in;transition:fill-opacity .15s,stroke-width .15s;pointer-events:all}
+  .hot:hover rect,.hot:hover polygon{fill-opacity:.18;stroke-width:3.4}
+  .hot.on rect,.hot.on polygon{fill-opacity:.26;stroke-width:3.8}
+  .num circle{stroke:#fff;stroke-width:2.4;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  .num text{font:700 14px/1 "Microsoft YaHei",system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .num{cursor:zoom-in;transition:opacity .15s}
+  .num.on circle{stroke:#111;stroke-width:2.8}
+  body.hidebox .hot{opacity:0} body.hidenum .num{opacity:0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:0 4px}
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font-size:13px;color:#3d3830;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:#c9c0ad;transform:translateY(-1px)}
+  .btn[aria-pressed="false"]{opacity:.45}
+  .hint{margin-left:auto;font-size:12.5px;color:#9b9384}
+  .panel{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 16px}
+  .ptop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .pid{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;background:#999}
+  .pzone{font-size:11.5px;color:#8d8577;letter-spacing:.04em;line-height:1.4}
+  .panel h2{font-size:19px;line-height:1.45;margin:2px 0 10px;letter-spacing:-.01em}
+  .field{margin:14px 0 0}
+  .lab{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#a99e8b;text-transform:uppercase;margin-bottom:6px}
+  .val{font-size:14px;line-height:1.85;color:#3a352f}
+  pre.orig{margin:0;background:#f3eee3;border:1px dashed #d8cfbb;border-radius:10px;padding:10px 12px;
+           font:13px/1.7 ui-monospace,Menlo,Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;color:#4b443a}
+  .popup{background:#fffbee;border-left:3px solid var(--pc,#c9c0ad);border-radius:0 10px 10px 0;padding:11px 13px;font-size:13.6px;line-height:1.85;color:#4a4234}
+  .crop{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative}
+  .crop img{display:block;width:100%;height:auto}
+  .crop:after{content:"点击放大";position:absolute;right:8px;bottom:8px;background:rgba(20,18,14,.72);color:#fff;
+              font-size:11px;padding:3px 8px;border-radius:999px}
+  .empty{color:#9b9384;font-size:14px;line-height:1.9}
+  section.all{max-width:1460px;margin:26px auto 0;padding:0 28px}
+  .allhead{display:flex;align-items:baseline;gap:14px;margin:6px 0 16px}
+  .allhead h2{font-size:20px;margin:0} .allhead span{font-size:12.5px;color:#9b9384}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;
+        box-shadow:0 2px 0 rgba(0,0,0,.02);transition:.18s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--c)}
+  .card.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent),var(--shadow)}
+  .thumb{aspect-ratio:16/10;overflow:hidden;background:#efe9dc;border-bottom:3px solid var(--c)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .cbody{padding:12px 14px 15px}
+  .crow{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9b9384;letter-spacing:.05em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .cid{font:700 11.5px/1 ui-monospace,monospace;color:var(--c)}
+  .carea{margin-left:auto}
+  .card h3{font-size:14.5px;line-height:1.5;margin:8px 0 6px}
+  .card p{margin:0;font-size:12.8px;line-height:1.75;color:#6d6659}
+  footer{max-width:1460px;margin:34px auto 0;padding:22px 28px 46px;color:#9b9384;font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+  /* -------- modal -------- */
+  .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px}
+  .modal[hidden]{display:none}
+  .mback{position:absolute;inset:0;background:rgba(24,21,17,.74);backdrop-filter:blur(3px)}
+  .mcard{position:relative;width:min(1020px,94vw);max-height:92vh;overflow:auto;background:var(--card);
+         border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);border-top:6px solid var(--mc)}
+  .mclose{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+          background:#fff;cursor:pointer;font-size:15px;color:#5b5347;line-height:1}
+  .mclose:hover{background:#f3eee3}
+  .mhead{display:flex;align-items:center;gap:12px;padding:18px 24px 6px}
+  .mid{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--mc);color:#fff;
+       display:grid;place-items:center;font-weight:700;font-size:15px}
+  .mhead h3{margin:0;font-size:19px;line-height:1.4;padding-right:40px}
+  .mzone{padding:0 24px;font-size:12px;color:#8d8577;margin-top:4px}
+  .mimg{margin:16px 24px 0;border-radius:12px;overflow:hidden;background:#efe9dc;border:1px solid var(--line)}
+  .mimg img{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain;background:#fff}
+  .mbody{padding:14px 24px 8px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.mbody{grid-template-columns:1fr}}
+  .mnav{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 24px 20px}
+  .mnav .k{font-size:12px;color:#9b9384;font-family:ui-monospace,monospace}
+  .mfile{padding:0 24px 18px;font:11px/1.6 ui-monospace,monospace;color:#b0a794}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">hyperflip / dariacore · hand-drawn note · 17 easter eggs</div>
+  <h1>这页纸上藏着 <em>17 个彩蛋</em></h1>
+  <p class="sub">标注依据 <code>!hyperpilf!/hyperpilf.md</code> 的「全元素彩蛋档案库」。原照片横置拍摄，下图已<strong>逆时针旋转 90°</strong>（线圈在顶部）到正常阅读视角。
+  17 个元素 <strong>各用一种颜色</strong>，与右侧图例一一对应。<strong>点一下彩色画框／编号／卡片，就会弹出该区域的放大切片</strong>；鼠标悬停则在右侧面板显示原文、解析与网页弹窗文案。</p>
+  <div class="zonebar">
+<span class="chip">全局框架与「人肉 Markdown 引擎」</span>
+<span class="chip">Dariacore / Hyperflip 电音亚文化圈</span>
+<span class="chip">理科做题家与硬核无线电暗号</span>
+<span class="chip">程序员与 Claude 封号血泪史</span>
+<span class="chip">打破第四面墙的互动陷阱</span>
+  </div>
+  <div class="legendstrip">
+<button class="lg" data-id="1" style="--c:#D62B4D"><i>1</i><span>'''MARK it DOWN! 与左侧闭合的 '''</span></button>
+<button class="lg" data-id="2" style="--c:#D64D2B"><i>2</i><span>~~ + 贯穿中间的横线 + ~~</span></button>
+<button class="lg" data-id="3" style="--c:#C47A17"><i>3</i><span>&gt;「HYPERFLIP」我的互联网生活不可能这么多彩！</span></button>
+<button class="lg" data-id="4" style="--c:#8A7A14"><i>4</i><span>**Maybe**...... but who is May?</span></button>
+<button class="lg" data-id="5" style="--c:#6E8C15"><i>5</i><span>中央巨型涂鸦 HYPERFLIP &amp; Dariacore!!!!!</span></button>
+<button class="lg" data-id="6" style="--c:#5CA51C"><i>6</i><span>CloudSound? SoundCloud? CloudMusic?</span></button>
+<button class="lg" data-id="7" style="--c:#2FA51C"><i>7</i><span>the power come from INTERNET, and it will destory ITSelf ...... ?</span></button>
+<button class="lg" data-id="8" style="--c:#1FA53A"><i>8</i><span>The First therom of hyperflip ↓ + 平行四边形框</span></button>
+<button class="lg" data-id="9" style="--c:#1FA56B"><i>9</i><span>P = mgh? You get 1 score in AP Physics One?</span></button>
+<button class="lg" data-id="10" style="--c:#1FB3AE"><i>10</i><span>反写的 Я 与 ↓ 呃… 玩具反斗城？</span></button>
+<button class="lg" data-id="11" style="--c:#2BABD6"><i>11</i><span>calculus + ∫∫ + |solate</span></button>
+<button class="lg" data-id="12" style="--c:#2B72D6"><i>12</i><span>... --- ... + cw decoder: ERR + [303 / 1110111] + Pixel</span></button>
+<button class="lg" data-id="13" style="--c:#2B39D6"><i>13</i><span>E:\FolderForCodingAgent\ &gt; python hyperflip.py</span></button>
+<button class="lg" data-id="14" style="--c:#562BD6"><i>14</i><span>claude code &gt; : Your account has been ban 三连破防</span></button>
+<button class="lg" data-id="15" style="--c:#8F2BD6"><i>15</i><span>&gt; ip a 与 &gt; 1.1.1.1 ohis cloudflare!</span></button>
+<button class="lg" data-id="16" style="--c:#C82BD6"><i>16</i><span>右上角死角的眼睛 + 倒写 Big Brother is looking AT U!</span></button>
+<button class="lg" data-id="17" style="--c:#D62B9D"><i>17</i><span>Do not flip this page horizontally → 与倒置四连嘲讽</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="stagewrap">
+    <div class="stage" id="stage">
+      <img src="hyperpilf-rotated.jpg" alt="HYPERFLIP 手稿">
+      <svg id="hots" viewBox="0 0 1023 770" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<g class="hot" data-id="1" style="color:#D62B4D" tabindex="0">
+<title>'''MARK it DOWN! 与左侧闭合的 '''</title>
+<rect x="94" y="160" width="184" height="36" rx="6"/>
+<rect x="78" y="424" width="24" height="18" rx="6"/>
+</g>
+<g class="num" data-id="1"><circle cx="58" cy="138" r="13" fill="#D62B4D"/><text x="58" y="139">1</text></g>
+<g class="hot" data-id="2" style="color:#D64D2B" tabindex="0">
+<title>~~ + 贯穿中间的横线 + ~~</title>
+<polygon points="70,262 642,246 644,276 72,294"/>
+</g>
+<g class="num" data-id="2"><circle cx="50" cy="250" r="13" fill="#D64D2B"/><text x="50" y="251">2</text></g>
+<g class="hot" data-id="3" style="color:#C47A17" tabindex="0">
+<title>&gt;「HYPERFLIP」我的互联网生活不可能这么多彩！</title>
+<rect x="534" y="310" width="450" height="46" rx="6"/>
+<rect x="578" y="292" width="152" height="28" rx="6"/>
+</g>
+<g class="num" data-id="3"><circle cx="498" cy="298" r="13" fill="#C47A17"/><text x="498" y="299">3</text></g>
+<g class="hot" data-id="4" style="color:#8A7A14" tabindex="0">
+<title>**Maybe**...... but who is May?</title>
+<rect x="566" y="428" width="330" height="54" rx="6"/>
+</g>
+<g class="num" data-id="4"><circle cx="536" cy="450" r="13" fill="#8A7A14"/><text x="536" y="451">4</text></g>
+<g class="hot" data-id="5" style="color:#6E8C15" tabindex="0">
+<title>中央巨型涂鸦 HYPERFLIP &amp; Dariacore!!!!!</title>
+<rect x="120" y="196" width="460" height="160" rx="6"/>
+</g>
+<g class="num" data-id="5"><circle cx="88" cy="188" r="13" fill="#6E8C15"/><text x="88" y="189">5</text></g>
+<g class="hot" data-id="6" style="color:#5CA51C" tabindex="0">
+<title>CloudSound? SoundCloud? CloudMusic?</title>
+<rect x="632" y="156" width="130" height="114" rx="6"/>
+</g>
+<g class="num" data-id="6"><circle cx="598" cy="158" r="13" fill="#5CA51C"/><text x="598" y="159">6</text></g>
+<g class="hot" data-id="7" style="color:#2FA51C" tabindex="0">
+<title>the power come from INTERNET, and it will destory ITSelf ...... ?</title>
+<rect x="582" y="344" width="340" height="96" rx="6"/>
+</g>
+<g class="num" data-id="7"><circle cx="542" cy="338" r="13" fill="#2FA51C"/><text x="542" y="339">7</text></g>
+<g class="hot" data-id="8" style="color:#1FA53A" tabindex="0">
+<title>The First therom of hyperflip ↓ + 平行四边形框</title>
+<rect x="602" y="440" width="328" height="158" rx="6"/>
+</g>
+<g class="num" data-id="8"><circle cx="576" cy="448" r="13" fill="#1FA53A"/><text x="576" y="449">8</text></g>
+<g class="hot" data-id="9" style="color:#1FA56B" tabindex="0">
+<title>P = mgh? You get 1 score in AP Physics One?</title>
+<rect x="190" y="352" width="150" height="80" rx="6"/>
+<rect x="238" y="302" width="84" height="44" rx="6"/>
+</g>
+<g class="num" data-id="9"><circle cx="166" cy="350" r="13" fill="#1FA56B"/><text x="166" y="351">9</text></g>
+<g class="hot" data-id="10" style="color:#1FB3AE" tabindex="0">
+<title>反写的 Я 与 ↓ 呃… 玩具反斗城？</title>
+<rect x="344" y="246" width="54" height="60" rx="6"/>
+<rect x="332" y="308" width="104" height="72" rx="6"/>
+</g>
+<g class="num" data-id="10"><circle cx="308" cy="248" r="13" fill="#1FB3AE"/><text x="308" y="249">10</text></g>
+<g class="hot" data-id="11" style="color:#2BABD6" tabindex="0">
+<title>calculus + ∫∫ + |solate</title>
+<rect x="348" y="192" width="80" height="128" rx="6"/>
+<rect x="460" y="204" width="96" height="84" rx="6"/>
+</g>
+<g class="num" data-id="11"><circle cx="314" cy="198" r="13" fill="#2BABD6"/><text x="314" y="199">11</text></g>
+<g class="hot" data-id="12" style="color:#2B72D6" tabindex="0">
+<title>... --- ... + cw decoder: ERR + [303 / 1110111] + Pixel</title>
+<rect x="424" y="136" width="156" height="108" rx="6"/>
+<rect x="524" y="240" width="60" height="32" rx="6"/>
+</g>
+<g class="num" data-id="12"><circle cx="396" cy="130" r="13" fill="#2B72D6"/><text x="396" y="131">12</text></g>
+<g class="hot" data-id="13" style="color:#2B39D6" tabindex="0">
+<title>E:\FolderForCodingAgent\ &gt; python hyperflip.py</title>
+<rect x="66" y="476" width="480" height="56" rx="6"/>
+</g>
+<g class="num" data-id="13"><circle cx="22" cy="468" r="13" fill="#2B39D6"/><text x="22" y="469">13</text></g>
+<g class="hot" data-id="14" style="color:#562BD6" tabindex="0">
+<title>claude code &gt; : Your account has been ban 三连破防</title>
+<rect x="200" y="500" width="606" height="100" rx="6"/>
+</g>
+<g class="num" data-id="14"><circle cx="158" cy="498" r="13" fill="#562BD6"/><text x="158" y="499">14</text></g>
+<g class="hot" data-id="15" style="color:#8F2BD6" tabindex="0">
+<title>&gt; ip a 与 &gt; 1.1.1.1 ohis cloudflare!</title>
+<rect x="310" y="594" width="290" height="70" rx="6"/>
+</g>
+<g class="num" data-id="15"><circle cx="262" cy="568" r="13" fill="#8F2BD6"/><text x="262" y="569">15</text></g>
+<g class="hot" data-id="16" style="color:#C82BD6" tabindex="0">
+<title>右上角死角的眼睛 + 倒写 Big Brother is looking AT U!</title>
+<rect x="846" y="112" width="116" height="134" rx="6"/>
+</g>
+<g class="num" data-id="16"><circle cx="808" cy="108" r="13" fill="#C82BD6"/><text x="808" y="109">16</text></g>
+<g class="hot" data-id="17" style="color:#D62B9D" tabindex="0">
+<title>Do not flip this page horizontally → 与倒置四连嘲讽</title>
+<rect x="548" y="574" width="296" height="80" rx="6"/>
+<rect x="420" y="644" width="310" height="42" rx="6"/>
+</g>
+<g class="num" data-id="17"><circle cx="556" cy="554" r="13" fill="#D62B9D"/><text x="556" y="555">17</text></g>
+      </svg>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="toggleBox" aria-pressed="true">显示画框</button>
+      <button class="btn" id="toggleNum" aria-pressed="true">显示编号</button>
+      <button class="btn" id="upBtn">上一处</button>
+      <button class="btn" id="downBtn">下一处</button>
+      <span class="hint">点画框＝弹出放大图 · ← → 切换</span>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div id="empty">
+      <div class="ptop"><div class="pid" style="background:#c9c0ad">?</div><div><div class="pzone">WAITING FOR HOVER</div></div></div>
+      <p class="empty">把鼠标移到左侧照片的任意<strong>彩色画框</strong>上，这里会显示该元素的<b>原文 / 解析 / 弹窗文案</b>与放大切片；<strong>点击</strong>则弹出大图。</p>
+    </div>
+    <div id="detail" hidden>
+      <div class="ptop"><div class="pid" id="dId">1</div><div><div class="pzone" id="dZone"></div></div></div>
+      <h2 id="dTitle"></h2>
+      <div class="field"><div class="lab">原文 / 画面文字</div><pre class="orig" id="dOrig"></pre></div>
+      <div class="field"><div class="lab">元素解析</div><div class="val" id="dAna"></div></div>
+      <div class="field"><div class="lab">网页弹窗文案</div><div class="popup" id="dPop"></div></div>
+      <div class="crop" id="dCropWrap"><img id="dCrop" alt="放大切片"></div>
+      <div class="nav" style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn" id="pPrev" style="flex:1">← 上一处</button>
+        <button class="btn" id="pNext" style="flex:1">下一处 →</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="all">
+  <div class="allhead"><h2>全部 17 个彩蛋</h2><span>点击任意卡片弹出放大图</span></div>
+  <div class="grid">
+<article class="card" data-id="1" style="--c:#D62B4D">
+  <div class="thumb"><img src="crops/01.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">01</span><span class="carea">顶部左起（闭合符号在左侧中部）</span></div>
+    <h3>'''MARK it DOWN! 与左侧闭合的 '''</h3>
+    <p>用代码块符号 ''' 包裹上半页，同时玩了 Markdown（标记语言）和 Mark it down（把它记下来）的双关…</p>
+  </div>
+</article>
+<article class="card" data-id="2" style="--c:#D64D2B">
+  <div class="thumb"><img src="crops/02.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">02</span><span class="carea">正中央横跨</span></div>
+    <h3>~~ + 贯穿中间的横线 + ~~</h3>
+    <p>HYPERFLIP 前后各有两个波浪号 ~~，中间一条实线直接穿透所有字母——这是 Markdown 删除线语法（~~删…</p>
+  </div>
+</article>
+<article class="card" data-id="3" style="--c:#C47A17">
+  <div class="thumb"><img src="crops/03.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">03</span><span class="carea">中部偏右</span></div>
+    <h3>&gt;「HYPERFLIP」我的互联网生活不可能这么多彩！</h3>
+    <p>开头的 &gt; 是 Markdown 的引用块（Blockquote）语法；正文恶搞了经典轻小说《我的妹妹哪有这么可爱！》的…</p>
+  </div>
+</article>
+<article class="card" data-id="4" style="--c:#8A7A14">
+  <div class="thumb"><img src="crops/04.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">04</span><span class="carea">中下部偏右</span></div>
+    <h3>**Maybe**...... but who is May?</h3>
+    <p>前后加了 Markdown 的加粗语法 **，而且为了还原渲染效果，作者真的用笔把 Maybe 五个字母反复描黑加粗了！…</p>
+  </div>
+</article>
+<article class="card" data-id="5" style="--c:#6E8C15">
+  <div class="thumb"><img src="crops/05.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">05</span><span class="carea">正中央（C 位）</span></div>
+    <h3>中央巨型涂鸦 HYPERFLIP &amp; Dariacore!!!!!</h3>
+    <p>整页纸的绝对 C 位。Dariacore 是由 Jane Remover（化名 leroy）开创的高速、混乱采样的互联网…</p>
+  </div>
+</article>
+<article class="card" data-id="6" style="--c:#5CA51C">
+  <div class="thumb"><img src="crops/06.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">06</span><span class="carea">右上侧</span></div>
+    <h3>CloudSound? SoundCloud? CloudMusic?</h3>
+    <p>因为 Dariacore/Hyperflip 都在 SoundCloud（声云）上发布，而国内常在网易云音乐（Cloud…</p>
+  </div>
+</article>
+<article class="card" data-id="7" style="--c:#2FA51C">
+  <div class="thumb"><img src="crops/07.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">07</span><span class="carea">中部偏右</span></div>
+    <h3>the power come from INTERNET, and it will destory ITSelf ...... ?</h3>
+    <p>关于互联网亚文化「生于网络、终将自我解构毁灭」的中二哲学思考——但因为把 destroy 拼成了全球程序员最高频错字 d…</p>
+  </div>
+</article>
+<article class="card" data-id="8" style="--c:#1FA53A">
+  <div class="thumb"><img src="crops/08.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">08</span><span class="carea">右下侧</span></div>
+    <h3>The First therom of hyperflip ↓ + 平行四边形框</h3>
+    <p>致敬 Hyperflip 圈子最著名的圣经级采样梗「Car Crash and Siren（撞车与警笛声）」。作者不仅把…</p>
+  </div>
+</article>
+<article class="card" data-id="9" style="--c:#1FA56B">
+  <div class="thumb"><img src="crops/09.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">09</span><span class="carea">中部偏左</span></div>
+    <h3>P = mgh? You get 1 score in AP Physics One?</h3>
+    <p>借着 HYPERFLIP 的字母 P 强行接了个重力势能公式 = mgh，随后自己吐槽自己：重力势能明明是 U=mgh …</p>
+  </div>
+</article>
+<article class="card" data-id="10" style="--c:#1FB3AE">
+  <div class="thumb"><img src="crops/10.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">10</span><span class="carea">正中偏左</span></div>
+    <h3>反写的 Я 与 ↓ 呃… 玩具反斗城？</h3>
+    <p>本来想呼应 FLIP（翻转）把字母 R 反过来写成 Я，结果写完发现完美撞脸经典玩具品牌玩具反斗城（Toys "R" U…</p>
+  </div>
+</article>
+<article class="card" data-id="11" style="--c:#2BABD6">
+  <div class="thumb"><img src="crops/11.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">11</span><span class="carea">正中央</span></div>
+    <h3>calculus + ∫∫ + |solate</h3>
+    <p>把 HYPERFLIP 里的 f 替换成了微积分积分号 ∫∫，把 l 替换成了绝对值／竖线符号 |，并顺手拼出 |sol…</p>
+  </div>
+</article>
+<article class="card" data-id="12" style="--c:#2B72D6">
+  <div class="thumb"><img src="crops/12.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">12</span><span class="carea">中上部偏右</span></div>
+    <h3>... --- ... + cw decoder: ERR + [303 / 1110111] + Pixel</h3>
+    <p>方框顶上的三点、三划、三点（... --- ...）是标准的 SOS 摩斯电码；CW（Continuous Wave，等…</p>
+  </div>
+</article>
+<article class="card" data-id="13" style="--c:#2B39D6">
+  <div class="thumb"><img src="crops/13.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">13</span><span class="carea">左下侧</span></div>
+    <h3>E:\FolderForCodingAgent\ &gt; python hyperflip.py</h3>
+    <p>极具真实感的本地开发路径——专门在 E 盘建了个放 AI Coding Agent 的文件夹。…</p>
+  </div>
+</article>
+<article class="card" data-id="14" style="--c:#562BD6">
+  <div class="thumb"><img src="crops/14.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">14</span><span class="carea">左下侧</span></div>
+    <h3>claude code &gt; : Your account has been ban 三连破防</h3>
+    <p>还原了国内程序员使用 Anthropic 终端编程神器 Claude Code 时最痛的领悟——风控极严，动不动就封号（…</p>
+  </div>
+</article>
+<article class="card" data-id="15" style="--c:#8F2BD6">
+  <div class="thumb"><img src="crops/15.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">15</span><span class="carea">左下部底端</span></div>
+    <h3>&gt; ip a 与 &gt; 1.1.1.1 ohis cloudflare!</h3>
+    <p>号被封了之后条件反射查 IP。搞笑点在于：上面还是 Windows 的盘符 E:\，查 IP 却敲了 Linux 专属命…</p>
+  </div>
+</article>
+<article class="card" data-id="16" style="--c:#C82BD6">
+  <div class="thumb"><img src="crops/16.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">16</span><span class="carea">右上角</span></div>
+    <h3>右上角死角的眼睛 + 倒写 Big Brother is looking AT U!</h3>
+    <p>致敬乔治·奥威尔反乌托邦名著《1984》中的经典台词「Big Brother is watching you」。躲在笔记…</p>
+  </div>
+</article>
+<article class="card" data-id="17" style="--c:#D62B9D">
+  <div class="thumb"><img src="crops/17.png" alt=""></div>
+  <div class="cbody">
+    <div class="crow"><span class="dot"></span><span class="cid">17</span><span class="carea">正底部</span></div>
+    <h3>Do not flip this page horizontally → 与倒置四连嘲讽</h3>
+    <p>整页纸最绝的互动陷阱。作者预判了读者看到这句警告后一定会忍不住把本子（或手机/网页）倒过来看，于是提前用倒过来的字写好了…</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<footer>
+  数据来源：<code>!hyperpilf!/hyperpilf.md</code> · 坐标基于 1023×770 的旋转后画面（旋转矩阵见 hyperpilf-标注说明.md）。静态标注版：
+  <a href="hyperpilf-标注图.png">hyperpilf-标注图.png</a> ／ <a href="hyperpilf-标注图-原图方向.png">原图方向</a> ／ <a href="hyperpilf-overlay.svg">SVG 覆盖层</a>。
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="mback" data-close></div>
+  <div class="mcard" id="mcard">
+    <button class="mclose" data-close>✕</button>
+    <div class="mhead"><span class="mid" id="mId">1</span><h3 id="mTitle"></h3></div>
+    <div class="mzone" id="mZone"></div>
+    <div class="mimg"><img id="mImg" alt="放大切片"></div>
+    <div class="mbody">
+      <div>
+        <div class="lab">原文 / 画面文字</div>
+        <pre class="orig" id="mOrig"></pre>
+        <div class="field"><div class="lab">元素解析</div><div class="val" id="mAna"></div></div>
+      </div>
+      <div>
+        <div class="lab">网页弹窗文案</div>
+        <div class="popup" id="mPop"></div>
+        <div class="field"><div class="lab">定位</div><div class="val" id="mBBox" style="font-family:ui-monospace,monospace;font-size:12.5px"></div></div>
+      </div>
+    </div>
+    <div class="mnav">
+      <button class="btn" id="mPrev">← 上一处</button>
+      <span class="k" id="mCount"></span>
+      <button class="btn" id="mNext">下一处 →</button>
+    </div>
+    <div class="mfile" id="mFile"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"zones": [{"z": 1, "name": "全局框架与「人肉 Markdown 引擎」", "color": "#E6194B"}, {"z": 2, "name": "Dariacore / Hyperflip 电音亚文化圈", "color": "#2E9E4F"}, {"z": 3, "name": "理科做题家与硬核无线电暗号", "color": "#3B5BDB"}, {"z": 4, "name": "程序员与 Claude 封号血泪史", "color": "#E8730C"}, {"z": 5, "name": "打破第四面墙的互动陷阱", "color": "#8E2DBA"}], "els": [{"id": 1, "z": 1, "rects": [[94, 160, 278, 196], [78, 424, 102, 442]], "title": "'''MARK it DOWN! 与左侧闭合的 '''", "area": "顶部左起（闭合符号在左侧中部）", "original": "'''MARK : DOWN!", "analysis": "用代码块符号 ''' 包裹上半页，同时玩了 Markdown（标记语言）和 Mark it down（把它记下来）的双关。它揭示了整页纸的终极秘密——这页纸其实是一个手绘版 Markdown 实时渲染器。", "popup": "[语法彩蛋] '''MARK it DOWN! —— 欢迎来到人类史上首个「手绘纸质版 Markdown 实时渲染引擎」。整页笔记同时保留了 Markdown 的源码符号与渲染后的物理视觉效果。", "color": "#D62B4D"}, {"id": 2, "z": 1, "poly": [[70, 262], [642, 246], [644, 276], [72, 294]], "bbox": [70, 244, 646, 296], "title": "~~ + 贯穿中间的横线 + ~~", "area": "正中央横跨", "original": "~~HYPERFLIP~~", "analysis": "HYPERFLIP 前后各有两个波浪号 ~~，中间一条实线直接穿透所有字母——这是 Markdown 删除线语法（~~删除线~~）的物理实现。", "popup": "[语法彩蛋] ~~HYPERFLIP~~ —— 别人写 Markdown 靠编辑器渲染，我写 Markdown 靠手绘物理拉线。前后双波浪号配手绘贯穿线，硬核还原删除线语法。", "color": "#D64D2B"}, {"id": 3, "z": 1, "rects": [[534, 310, 984, 356], [578, 292, 730, 320]], "title": ">「HYPERFLIP」我的互联网生活不可能这么多彩！", "area": "中部偏右", "original": "又称《你只是想当小众亚比男》\n> 「HYPERFLIP」我的互联网生活不可能这么多彩！", "analysis": "开头的 > 是 Markdown 的引用块（Blockquote）语法；正文恶搞了经典轻小说《我的妹妹哪有这么可爱！》的句式；上方小字「又称《你只是想当小众亚比男》」则是对亚文化（亚比）圈子的自嘲。", "popup": "[轻小说/语法彩蛋] Markdown 引用块（>）+ 经典「俺妹体」轻小说标题恶搞。上方附赠灵魂发问：「你今天又想搞什么亚比吗？」", "color": "#C47A17"}, {"id": 4, "z": 1, "rects": [[566, 428, 896, 482]], "title": "**Maybe**...... but who is May?", "area": "中下部偏右", "original": "**Maybe**…… but who is May?", "analysis": "前后加了 Markdown 的加粗语法 **，而且为了还原渲染效果，作者真的用笔把 Maybe 五个字母反复描黑加粗了！后半句则是把 Maybe 拆成「May be」的英文谐音冷笑话。", "popup": "[冷笑话/语法彩蛋] 注意看，**Maybe** 不仅带了 Markdown 加粗星号，连字迹都被人肉描粗了！至于「Who is May?」——建议去问问六月（June）。", "color": "#8A7A14"}, {"id": 5, "z": 2, "rects": [[120, 196, 580, 356]], "title": "中央巨型涂鸦 HYPERFLIP & Dariacore!!!!!", "area": "正中央（C 位）", "original": "Dariacore!!!!!!\nHYPERFLIP", "analysis": "整页纸的绝对 C 位。Dariacore 是由 Jane Remover（化名 leroy）开创的高速、混乱采样的互联网电子乐微流派，后演化出 Hyperflip。", "popup": "[核心C位] Dariacore / Hyperflip —— 诞生于互联网深处的高速解构主义电子乐微流派，也是这页摸鱼手稿的精神图腾。", "color": "#6E8C15"}, {"id": 6, "z": 2, "rects": [[632, 156, 762, 270]], "title": "CloudSound? SoundCloud? CloudMusic?", "area": "右上侧", "original": "CloudSound?\nSoundCloud?\nCloudMusic?", "analysis": "因为 Dariacore/Hyperflip 都在 SoundCloud（声云）上发布，而国内常在网易云音乐（CloudMusic）听搬运，写到这里大脑突然宕机，分不清到底叫 CloudSound 还是 SoundCloud。", "popup": "[大脑宕机现场] 当你同时混迹 SoundCloud 和网易云音乐（CloudMusic），摸鱼写字时就会触发这种排列组合式的失忆症。", "color": "#5CA51C"}, {"id": 7, "z": 2, "rects": [[582, 344, 922, 440]], "title": "the power come from INTERNET, and it will destory ITSelf ...... ?", "area": "中部偏右", "original": "the power come from INTERNET,\nand it will destory ITSelf ...... ?", "analysis": "关于互联网亚文化「生于网络、终将自我解构毁灭」的中二哲学思考——但因为把 destroy 拼成了全球程序员最高频错字 destory，严肃感瞬间破功。", "popup": "[拼写彩蛋] 本来是一句极具赛博朋克感的互联网哲学名言，直到你发现 destroy 被拼成了祖传的 destory（故事感拉满）。", "color": "#2FA51C"}, {"id": 8, "z": 2, "rects": [[602, 440, 930, 598]], "title": "The First therom of hyperflip ↓ + 平行四边形框", "area": "右下侧", "original": "The First therom of hyperflip ↓\nFirst Car Crush\nthen 🚨 条子来啦！ call 911！", "analysis": "致敬 Hyperflip 圈子最著名的圣经级采样梗「Car Crash and Siren（撞车与警笛声）」。作者不仅把 theorem 写成了 therom、Car Crash 写成了 Car Crush，还亲手画了一个极其抽象、神似汉字「撞」的发光警灯（🚨），配上一句美式译制片腔调的「条子来啦！」。", "popup": "[圈内圣经梗] 致敬 Hyperflip 标志性采样「Car Crash & Siren」！注：then 后面那个酷似走之底汉字的不明物体，其实是作者灵魂手绘的发光警灯 🚨。", "color": "#1FA53A"}, {"id": 9, "z": 3, "rects": [[190, 352, 340, 432], [238, 302, 322, 346]], "title": "P = mgh? You get 1 score in AP Physics One?", "area": "中部偏左", "original": "= mgh\nP = mgh?\nYou get 1 score\nin AP Physics One?", "analysis": "借着 HYPERFLIP 的字母 P 强行接了个重力势能公式 = mgh，随后自己吐槽自己：重力势能明明是 U=mgh 或 Ep=mgh，写成 P=mgh 属于是在 AP 物理 1 考试里喜提 1 分（最低分大保底）的水平。", "popup": "[AP物理惨案] 强行借用字母 P 凑了个重力势能公式 P=mgh，然后开启自我嘲讽：势能用 P 表示，AP Physics 1 喜提 1 分大保底！", "color": "#1FA56B"}, {"id": 10, "z": 3, "rects": [[344, 246, 398, 306], [332, 308, 436, 380]], "title": "反写的 Я 与 ↓ 呃… 玩具反斗城？", "area": "正中偏左", "original": "Я\n↓\n呃……\n玩具反斗城？", "analysis": "本来想呼应 FLIP（翻转）把字母 R 反过来写成 Я，结果写完发现完美撞脸经典玩具品牌玩具反斗城（Toys \"R\" Us）Logo 里那个标志性的反写 Я。", "popup": "[童年乱入] 本想耍帅写个翻转的 R（Я）来呼应 Flip，写完定睛一看：坏了，成玩具反斗城（Toys \"R\" Us）形象大使了。", "color": "#1FB3AE"}, {"id": 11, "z": 3, "rects": [[348, 192, 428, 320], [460, 204, 556, 288]], "title": "calculus + ∫∫ + |solate", "area": "正中央", "original": "∫∫  calculus\n| solate", "analysis": "把 HYPERFLIP 里的 f 替换成了微积分积分号 ∫∫，把 l 替换成了绝对值／竖线符号 |，并顺手拼出 |solate（隔离变量）。", "popup": "[微积分乱入] 当微积分深入骨髓，看任何带弯钩的字母都像积分号 ∫，看任何竖线都想求绝对值并 isolate（分离变量）。", "color": "#2BABD6"}, {"id": 12, "z": 3, "rects": [[424, 136, 580, 244], [524, 240, 584, 272]], "title": "... --- ... + cw decoder: ERR + [303 / 1110111] + Pixel", "area": "中上部偏右", "original": "... --- ...\nCW decoder: ERR\n┌ 303 ─────┐\n│ 110111   │\n└──────────┘\nPixel", "analysis": "方框顶上的三点、三划、三点（... --- ...）是标准的 SOS 摩斯电码；CW（Continuous Wave，等幅电报）是业余无线电圈（Ham）对摩斯电码通信的专业称呼。因为下面的方框（充当字母 i 的像素点 Pixel）里塞了不明所以的 303 和二进制 1110111，解码器直接报错 ERR。", "popup": "[无线电硬核彩蛋] 顶上是标准的摩斯电码 SOS（... --- ...），CW 是业余无线电中「等幅电报」的缩写。至于为什么解码报错 ERR？因为底下塞的是二进制 1110111！", "color": "#2B72D6"}, {"id": 13, "z": 4, "rects": [[66, 476, 546, 532]], "title": "E:\\FolderForCodingAgent\\ > python hyperflip.py", "area": "左下侧", "original": "E:\\FolderForCodingAgent\\ > python hyperflip.py", "analysis": "极具真实感的本地开发路径——专门在 E 盘建了个放 AI Coding Agent 的文件夹。", "popup": "[Vibe Coder 日常] E:\\FolderForCodingAgent\\ —— 每个用 AI 写代码的程序员电脑里都有这么一个神秘文件夹。", "color": "#2B39D6"}, {"id": 14, "z": 4, "rects": [[200, 500, 806, 600]], "title": "claude code > : Your account has been ban 三连破防", "area": "左下侧", "original": "claude code > : Your account has been ban\nBecause Your R Chinese!\n> return : FakE rea1iTy!", "analysis": "还原了国内程序员使用 Anthropic 终端编程神器 Claude Code 时最痛的领悟——风控极严，动不动就封号（ban）。其中 FakE rea1iTy 采用了经典的黑客极客拼写法 LeetSpeak（用数字 1 代替字母 l）。", "popup": "[痛，太痛了] Claude Code 经典封号模拟器。那句用 LeetSpeak 写下的「FakE rea1iTy!」，凝聚了无数赛博难民的眼泪。", "color": "#562BD6"}, {"id": 15, "z": 4, "rects": [[310, 594, 600, 664]], "title": "> ip a 与 > 1.1.1.1 ohis cloudflare!", "area": "左下部底端", "original": "> ip a\n> 1.1.1.1 ohis cloudflare!", "analysis": "号被封了之后条件反射查 IP。搞笑点在于：上面还是 Windows 的盘符 E:\\，查 IP 却敲了 Linux 专属命令 ip a；而且查出来的 1.1.1.1 是著名的 Cloudflare 公共 DNS / WARP 代理地址——破案了，挂着 Cloudflare WARP 免费代理用 Claude，不封你封谁！", "popup": "[赛博精神分裂] 在 Windows 的 E 盘路径下敲 Linux 的 ip a 命令，查出来个 1.1.1.1（Cloudflare 节点）——终于找到 Claude 被封号的罪魁祸首了！", "color": "#8F2BD6"}, {"id": 16, "z": 5, "rects": [[846, 112, 962, 246]], "title": "右上角死角的眼睛 + 倒写 Big Brother is looking AT U!", "area": "右上角", "original": "BIG BROTHER\nis looking AT U!", "analysis": "致敬乔治·奥威尔反乌托邦名著《1984》中的经典台词「Big Brother is watching you」。躲在笔记本最角落偷偷盯人。", "popup": "[1984 彩蛋]「老大哥在看着你！」——躲在整页笔记最右上角的死角里暗中观察每一个偷看笔记的人。", "color": "#C82BD6"}, {"id": 17, "z": 5, "rects": [[548, 574, 844, 654], [420, 644, 730, 686]], "title": "Do not flip this page horizontally → 与倒置四连嘲讽", "area": "正底部", "original": "Do not flip this page horizontally →\n（倒置书写，翻转 180° 后读作）\nWhy? / huh?\nWhy you do this?\nR U boring? Nothing happen.", "analysis": "整页纸最绝的互动陷阱。作者预判了读者看到这句警告后一定会忍不住把本子（或手机/网页）倒过来看，于是提前用倒过来的字写好了四连嘲讽，还顺带把 Are you bored?（你很无聊吗）写成了人身攻击感拉满的 R U boring?（你这人是不是很无趣）。", "popup": "[第四面墙陷阱] 既然都写了「不要翻转」，你为什么还要点开看？R U boring?（点击下方按钮，体验物理翻转嘲讽！）", "color": "#D62B9D"}]};
+const els = DATA.els, zones = DATA.zones;
+const zmap = Object.fromEntries(zones.map(z=>[z.z,z]));
+const byId = Object.fromEntries(els.map(e=>[e.id,e]));
+const ids = els.map(e=>e.id);
+let cur = null, modalOpen = false;
+
+const $ = s => document.querySelector(s);
+const detail = $('#detail'), empty = $('#empty');
+const modal = $('#modal'), mcard = $('#mcard');
+
+function bboxOf(e){
+  if(e.poly){ const xs=e.poly.map(p=>p[0]), ys=e.poly.map(p=>p[1]);
+    return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]; }
+  const rs=e.rects; return [Math.min(...rs.map(r=>r[0])),Math.min(...rs.map(r=>r[1])),
+                            Math.max(...rs.map(r=>r[2])),Math.max(...rs.map(r=>r[3]))];
+}
+function cropPath(id){ return 'crops/' + String(id).padStart(2,'0') + '.png'; }
+
+function paint(id){
+  const e = byId[id]; if(!e) return; cur = id;
+  const z = zmap[e.z];
+  document.querySelectorAll('.hot').forEach(g=>g.classList.toggle('on', +g.dataset.id===id));
+  document.querySelectorAll('.num').forEach(g=>g.classList.toggle('on', +g.dataset.id===id));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on', +c.dataset.id===id));
+  empty.hidden = true; detail.hidden = false;
+  $('#dId').textContent = e.id; $('#dId').style.background = e.color;
+  $('#dZone').textContent = z.name + ' · ' + e.area; $('#dZone').style.color = e.color;
+  $('#dTitle').textContent = e.title;
+  $('#dOrig').textContent = e.original;
+  $('#dAna').textContent = e.analysis;
+  $('#dPop').textContent = e.popup; $('#dPop').style.setProperty('--pc', e.color);
+  $('#dCrop').src = cropPath(id);
+}
+
+function openModal(id){
+  const e = byId[id]; if(!e) return; cur = id; paint(id);
+  const z = zmap[e.z], bb = bboxOf(e);
+  modalOpen = true; modal.hidden = false;
+  mcard.style.setProperty('--mc', e.color);
+  $('#mId').textContent = e.id; $('#mId').style.background = e.color;
+  $('#mTitle').textContent = e.title;
+  $('#mZone').textContent = z.name + ' · ' + e.area;
+  $('#mOrig').textContent = e.original;
+  $('#mAna').textContent = e.analysis;
+  $('#mPop').textContent = e.popup; $('#mPop').style.setProperty('--pc', e.color);
+  $('#mImg').src = cropPath(id);
+  $('#mBBox').textContent = 'x ' + bb[0] + '–' + bb[2] + '   y ' + bb[1] + '–' + bb[3] + '  (rotated 1023×770)';
+  $('#mCount').textContent = (ids.indexOf(id)+1) + ' / ' + ids.length;
+  $('#mFile').textContent = 'crop: crops/' + String(id).padStart(2,'0') + '.png';
+  modal.querySelector('.mcard').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){ modalOpen=false; modal.hidden = true; document.body.style.overflow=''; }
+function step(d, useModal){
+  let i = ids.indexOf(cur); i = (i + d + ids.length) % ids.length;
+  if(useModal) openModal(ids[i]); else paint(ids[i]);
+}
+document.querySelectorAll('.hot').forEach(g=>{
+  g.addEventListener('mouseenter', ()=>paint(+g.dataset.id));
+  g.addEventListener('click', e=>{ e.preventDefault(); openModal(+g.dataset.id); });
+  g.addEventListener('focus', ()=>paint(+g.dataset.id));
+});
+document.querySelectorAll('.num').forEach(g=>g.addEventListener('click', ()=>openModal(+g.dataset.id)));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click', ()=>openModal(+c.dataset.id)));
+document.querySelectorAll('.lg').forEach(b=>b.addEventListener('click', ()=>openModal(+b.dataset.id)));
+$('#dCropWrap').addEventListener('click', ()=>{ if(cur) openModal(cur); });
+$('#pPrev').onclick = ()=>step(-1,false); $('#pNext').onclick = ()=>step(1,false);
+$('#upBtn').onclick = ()=>step(-1,false); $('#downBtn').onclick = ()=>step(1,false);
+$('#mPrev').onclick = ()=>step(-1,true); $('#mNext').onclick = ()=>step(1,true);
+modal.querySelectorAll('[data-close]').forEach(n=>n.addEventListener('click', closeModal));
+document.addEventListener('keydown', ev=>{
+  if(ev.key === 'Escape' && modalOpen){ closeModal(); return; }
+  if(ev.key === 'ArrowRight'){ step(1, modalOpen); }
+  if(ev.key === 'ArrowLeft'){ step(-1, modalOpen); }
+});
+$('#toggleBox').onclick = e=>{
+  const on = e.target.getAttribute('aria-pressed')==='true';
+  e.target.setAttribute('aria-pressed', String(!on)); document.body.classList.toggle('hidebox', on);
+};
+$('#toggleNum').onclick = e=>{
+  const on = e.target.getAttribute('aria-pressed')==='true';
+  e.target.setAttribute('aria-pressed', String(!on)); document.body.classList.toggle('hidenum', on);
+};
+</script>
+</body>
+</html>
