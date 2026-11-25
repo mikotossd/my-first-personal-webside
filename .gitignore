@@ -49,3 +49,9 @@ public/feed.json
 
 # Obsidian（编辑器本地状态，不入库）
 .obsidian/
+
+# 彩蛋页母带与大型二进制素材（本地有备份，不入库；public/hyperflip 已含网页实际使用的副本）
+*.flac
+\!hyperpilf!/sound effects/*.mp3
+\!hyperpilf!/annotated/hyperpilf-*.png
+\!hyperpilf!/original paper.jpg
