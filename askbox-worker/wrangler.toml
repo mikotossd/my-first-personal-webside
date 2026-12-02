@@ -1,0 +1,28 @@
+name = "askbox"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[observability]
+enabled = true
+
+[vars]
+OWNER_EMAIL = "xiongzikun0106@gmail.com"
+FROM_EMAIL = "askbox@mikotossd.net"
+REPLY_DOMAIN = "mikotossd.net"
+SITE_URL = "https://mikotossd.net"
+GITHUB_REPO = "mikotossd/my-first-personal-webside"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGINS = "https://mikotossd.net,https://www.mikotossd.net,http://localhost:4859,http://127.0.0.1:4859"
+
+[[kv_namespaces]]
+binding = "ASKBOX_KV"
+id = "b72c55bbc0b146889b5aa52baf91f03f"
+
+# 发信绑定：只能发给「已验证的目的地地址」（站长邮箱），免费且不占额度
+[[send_email]]
+name = "EMAIL"
+
+# 自定义域：部署时 wrangler 会自动建 ask.mikotossd.net 的 DNS
+[[routes]]
+pattern = "ask.mikotossd.net"
+custom_domain = true

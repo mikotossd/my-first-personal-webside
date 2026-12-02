@@ -28,10 +28,20 @@ pnpm-debug.log*
 .env
 .env.local
 .env.*.local
+askbox/.env
+
+# 提问箱运行时数据（SQLite / 会话密钥 / 盐，不入库）
+askbox/data/
+
+# Worker 构建产物与本地开发变量
+askbox-worker/dist/
+askbox-worker/.dev.vars
+askbox-worker/.wrangler/
 
 # Cache
 .cache/
 .temp/
+.tmp/
 
 # Old blog files (deprecated)
 valaxy-blog/

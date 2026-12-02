@@ -1,0 +1,12 @@
+{
+  "name": "askbox-worker",
+  "private": true,
+  "version": "0.2.0",
+  "description": "提问箱：站点表单 → 邮件通知；回复邮件 → 提交问答页触发构建（零依赖）",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bundle": "esbuild src/index.js --bundle --format=esm --platform=neutral --target=es2022 --minify --outfile=dist/worker.js",
+    "deploy": "wrangler deploy"
+  }
+}

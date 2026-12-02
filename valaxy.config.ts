@@ -163,6 +163,12 @@ export default defineValaxyConfig<UserThemeConfig>({
         color: '#2f7d5a'
       },
       {
+        name: '提问箱',
+        url: '/ask/',
+        icon: 'i-ri-mail-send-line',
+        color: '#3498db'
+      },
+      {
         name: 'Hyperflip',
         // 该页面是 public/ 下的独立静态应用，不在 Vue Router 里；
         // 用绝对地址让 AppLink 走整页跳转，避免客户端路由命中 404。
