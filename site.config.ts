@@ -4,18 +4,18 @@ export default defineSiteConfig({
   // 站点语言
   lang: 'zh-CN',
   // 站点标题
-  title: '御坂鱼坂的电子牢房',
+  title: '御坂鱼坂,又称Kanade DA',
   // 站点副标题  
-  subtitle: '诗起此方，终碎彼岸',
+  subtitle: '(・ω・)✄斩断昔日旧枷锁 今日方知我是我',
   // 站点描述
-  description: '大概是一个很无聊的个人主页？！',
+  description: 'Hyperflip牛逼',
   // 作者
   author: {
     name: '御坂鱼坂',
     avatar: '/images/avatar.jpg',
     status: {
       emoji: '🐟',
-      message: '这个人很懒，什么都没留下'
+      message: '沉腻在四百二十九次频率依赖'
     }
   },
   // 站点URL
