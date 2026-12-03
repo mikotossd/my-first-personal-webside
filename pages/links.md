@@ -25,7 +25,7 @@ links:
 name: 御坂鱼坂
 url: https://mikotossd.net/
 avatar: https://mikotossd.net/images/avatar.jpg
-desc: 诗起此方，终碎彼岸
+desc: ('・ω・)✄斩断昔日旧枷锁 今日方知我是我
 ```
 
 ### 申请友链
