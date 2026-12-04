@@ -1,71 +1,54 @@
 ---
 title: 关于我
-date: 2025-12-01
+date: 2026-12-04
 layout: page
 ---
 
-<div class="about-container">
+额...做个自我介绍吧
 
-# 这里是 **御坂鱼坂**
+## 属性
 
-> 好吧这个人并**不知道**写什么，请输入**文本**
+目前是高中生...我讨厌微积分AB！
+什么都会一点，代码能力很差！会把自己觉得有意思的想法用LLM做出来
+是[TimeTrace](https://github.com/KIPPUDESU/KIPPU_Trace)的贡献者之一...
+业余无线电呼号BA8BOM
 
-## 🎧 装备清单
+## 昵称
 
-- 耳朵被 **水月雨** 的 **和鸣** 给 **惯坏了** *(是个HIFI难民)*
-- 手持 **白色陶瓷** 质感的 **Pixel 9 Pro XL** 假装自己是 **原生党**
-- 关押在 **十平米** 只有 **床** 和 **AMD 7500f + 4060ti** 的 **电子牢房**
-- 收容措施：**23℃** 以及 **30%湿度** *(救救我的 3D打印耗材)*
+是御坂鱼板，当然现在的推特叫Kanade DA
+大概就是立华奏和shimano DURA-ACE拼在一起得到的一个奇怪名字
 
-## 🎮 兴趣爱好
+## 喜好
 
-- 信仰是 **指尖跃动的** [Bilibili](https://space.bilibili.com/514128180) **电光**
-- 成分由 **Warma** 和软萌的 [诗岸](https://t.me/+85vc8uK_ebUyM2E1) 的歌声 **混合而成**
-- 在 **地平线5** 里 **飙车**，在 **Galgame** 里 **飙泪**
+音乐方面的话，很喜欢**Hyperflip**这种如同bommer呕吐物一般的电子音乐，同时也是**锦依卫**，天依的声音很好听呢
+最喜欢的P主的话...是停电前夜和orangestar
+喜欢的专辑是we do not flip和Hyperflip Overture，还有FASTFUSION
 
-## 📖 SCP 收容物
+非常喜欢骑车！自己组了一台自认为非常帅的公路车
 
-- 是一个 **Keter级** 喜欢看 [SCP](https://scp-wiki-cn.wikidot.com/everkeep-hub) 的 **现实扭曲者**
+![我的公路车](/images/roadbike.jpg)
 
-## 📬 联系方式
+## 装备
 
-- **Twitter / X**: [@mikotossd0106](https://x.com/mikotossd0106)
-- **Bilibili**: [御坂鱼坂](https://space.bilibili.com/514128180)
-- **Telegram**: [诗岸频道](https://t.me/+85vc8uK_ebUyM2E1)
+东西有点多...
 
-</div>
+**手机**
 
-<style>
-.about-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
+- Google Pixel 9 Pro XL
+- Xiaomi 6
 
-.about-container h2 {
-  margin-top: 2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--va-c-primary);
-}
+**电脑**
 
-.about-container ul {
-  list-style: none;
-  padding-left: 0;
-}
+- ThinkPad X1 Carbon Gen9
+- 自组 7500f+4060ti
 
-.about-container li {
-  padding: 0.5rem 0;
-  border-bottom: 1px dashed var(--va-c-divider);
-}
+**耳机**
 
-.about-container li:last-child {
-  border-bottom: none;
-}
+- 水月雨Dusk
+- 水月雨星野3
+- 水月雨布丁
+- 天使吉米REVO
 
-.about-container blockquote {
-  border-left: 4px solid var(--va-c-primary);
-  padding-left: 1rem;
-  color: var(--va-c-text-2);
-  font-style: italic;
-}
-</style>
+**打印机**
+
+- 拓竹P2S/AMS2pro
