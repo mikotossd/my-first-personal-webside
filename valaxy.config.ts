@@ -195,6 +195,10 @@ export default defineValaxyConfig<UserThemeConfig>({
 
   // Markdown 配置
   markdown: {
+    // 与 Obsidian 一致：单个换行也渲染为 <br>，避免段落内的换行被合并成一行
+    markdownItOptions: {
+      breaks: true
+    },
     // KaTeX 数学公式支持
     katex: {
       enable: true,
